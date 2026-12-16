@@ -193,3 +193,46 @@ Hard rules: no invented APIs/numbers; not `/compact`; community metrics ≠ ours
 ### Still deferred (from sync #4 medium list)
 - Search rerank, extraction cascade, self-consistency, multi-action customer service, smart-home commands, feed filter, commit-vs-diff, wake gate, translation QC, dataset curation, topic tagging.
 - Harness feature: per-question confidence-threshold fitting from labeled fixtures (Jevcal / Janus).
+
+---
+
+## 2026-12-16 — sync #6
+
+**Time:** Wed Dec 16, 2026 ~20:40 Europe/Rome.
+
+**Earlier run today:** an earlier sync run on Dec 16 (~16:40–16:53 Rome) prepared `collapse-duplicates` (recipe, catalog / index / eval wiring, fixture) and reported build clean, fixture 4/4, full offline eval 203/203, but could not push (it believed there was no GitHub login) and did not log. Its source tree was lost; only compiled `dist/` survived. This run rebuilt the recipe from that compiled output on top of `origin/main` (1a3dd4a) and pushed it. GitHub push access works now.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #5, 2026-09-25)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Surviving compiled output from the earlier Dec 16 run (`collapse-duplicates.js` / `.d.ts`, `catalog.js`, `index.js`, `eval/cli.js`)
+
+### Sources scanned
+- [TypeSafe "Collapse duplicates" pattern](https://docs.typesafe.ai/patterns/collapse-duplicates): one Noul per pair, "is the later item a copy of the earlier one?", all pairs in one request; code walks items in rank order and keeps each unless it is a copy (Noul >= 0.7) of an item already kept. Also [Answers from web search cookbook, step 3](https://docs.typesafe.ai/cookbooks/web_search_answers) and the [Web search answers demo](https://docs.typesafe.ai/demos/web-search-answers).
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): 7 patterns (collapse duplicates is the newest), 28 cookbooks, 5 Made-with-Jev demos. Model changelog latest entry is Jev 1.14 (Oct 14, 2026).
+- [awesomejev.com](https://awesomejev.com/): "6b4348b · 2026-12-16 · 1777 entries" (community count, not ours). Its source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`, 7,413 entries) was filtered by `firstSeen` >= 2026-12-13 (92 entries) and = 2026-12-16.
+- GitHub search: repos matching `jev` / `typesafe` sorted by update time, repos created since 2026-09-25 sorted by stars, and dedupe/duplicate searches.
+- Public X via fxtwitter: [@typesafeai timeline](https://x.com/typesafeai), Dec 3 – Dec 15 posts. user-X MCP not used.
+
+### Reconstruction check
+- Rebuilt `recipes/composite-rubric/collapse-duplicates.ts` in the repo's recipe style. After `npm run build`, the whole `dist/` tree is byte-identical to the earlier run's compiled output (recipe `.js` and `.d.ts`, catalog, index, eval CLI).
+- Matches the pattern page: pair keys `<later>_copies_<earlier>`, the same true/false criteria text, threshold 0.7, keeps the first of each set of copies, and only compares against already-kept items. One adaptation: the recipe's state key is `items` (pattern page uses `results`), so the question text reads `` `items` entry "<later>" is a copy of `items` entry "<earlier>" ``.
+- The earlier fixture file did not survive, so `eval/fixtures/collapse-duplicates.jsonl` was recreated with 4 offline cases: the pattern page's worked example (its published pair answers, which are TypeSafe's, not ours) expecting `r1,r3`; distinct results that agree on facts (all kept); a copy of an already-dropped copy (kept, since dropped items are not references); and a borderline pair with low aggregate confidence (→ `review`).
+
+### Gap chosen (1)
+**`collapse-duplicates`** (`composite-rubric`) — public TypeSafe pattern with a cookbook and demo, a clean DecisionHarness fit (pairwise Noul fan-out combined by code), and not covered before (`entity-pair-merge` judges one record pair for merge / leave / curate; it does not collapse a list).
+
+### Shipped
+- Recipe: `recipes/composite-rubric/collapse-duplicates.ts`
+- Fixture: `eval/fixtures/collapse-duplicates.jsonl` (4 cases)
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/composite-rubric/README.md` and `recipes/PENDING.md`
+- `npm run build` clean; `collapse-duplicates` fixture 4/4; full offline eval 203/203 across 52 files (baseline on origin/main: 199/199 across 51 files). No live timings.
+
+### Research: new since last log / earlier run (candidates for future runs, none shipped)
+- Cookbooks not yet mapped to a recipe: simple memory system (worth-remembering gate), Intelliprompter (tick presenter notes from live transcript), Twitch chat filter (near `edge-content-mod`), shopping cart shrinking-options loop, infinite cardinality choice, structure recovery (autoformat). Search rerank, SDE cascade and self-consistency stay deferred from sync #4/#5.
+- Image / Box cookbooks and demos (scanned vaccination record, OCR boxes, feeder-cam visit log): need image input support in recipes.
+- Community (awesomejev first seen Dec 13–16): logo-hunt / visual search demos (Noul + Box, Set-of-Mark grids), feed / X timeline filters (`dfolloni82/x-filter`, `paolo-auletta/mute`), ranked reading lists (`Eliot5566/paper-radar`), bug hunting (`BillNDD/jev-bug-hunter`). No new community dedupe recipe that changes the collapse-duplicates design.
+- @typesafeai posts Dec 12–15: LangChain tool-call gate (run / review / refuse), Pydantic AI assistant gating, DSPy policy-rule questions. These map onto existing gates (`tool-call-allowlist`, `tool-exec-gate`, `policy-doc-check`).
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `collapse-duplicates` (new this run), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.

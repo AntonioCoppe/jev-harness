@@ -589,6 +589,20 @@ export const catalog = [
     tags: ["entity-resolution", "dedupe", "knowledge-graph", "records", "rubric"],
   },
   {
+    id: "collapse-duplicates",
+    name: "Collapse Duplicates",
+    category: "composite-rubric",
+    description:
+      "Pairwise copy check: one Noul per pair (is the later item a copy of the earlier one?) → ids to keep, first of each set of copies.",
+    module: "recipes/composite-rubric/collapse-duplicates.ts",
+    runner: "runCollapseDuplicates",
+    questions: [{ name: "<later-id>_copies_<earlier-id>", kind: "noul" }],
+    actions: ["<kept-ids, comma-separated>"],
+    defaultMinConfidence: 0.5,
+    defaultOnLowConfidence: "review",
+    tags: ["dedupe", "duplicates", "search-results", "feeds", "pairwise", "fan-out", "composite-rubric"],
+  },
+  {
     id: "taxonomy-rollup",
     name: "Taxonomy Rollup",
     category: "confidence-front-door",

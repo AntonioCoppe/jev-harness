@@ -69,6 +69,11 @@ import { decideEntityPairMerge, entityPairMergeQuestions } from "../recipes/comp
 import { decideTaxonomyRollup, taxonomyRollupQuestions, type TaxonomyNode } from "../recipes/confidence-front-door/taxonomy-rollup.js";
 import { decideConventionLint, conventionLintQuestions, type Convention } from "../recipes/verify-gate/convention-lint.js";
 import { decidePolicyDocCheck, policyDocCheckQuestions, type PolicyRequirement } from "../recipes/verify-gate/policy-doc-check.js";
+import {
+  decideCollapseDuplicates,
+  collapseDuplicatesQuestions,
+  type CollapseDuplicatesItem,
+} from "../recipes/composite-rubric/collapse-duplicates.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -655,6 +660,14 @@ function decidePolicyDocCheck_(c: FixtureCase, answers: Record<string, AnyAnswer
   return decidePolicyDocCheck(answers as unknown as Parameters<typeof decidePolicyDocCheck>[0], (state.requirements as PolicyRequirement[]) ?? []);
 }
 
+function decideCollapseDuplicates_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
+  const state = asRecord(c.state);
+  return decideCollapseDuplicates(
+    answers as unknown as Parameters<typeof decideCollapseDuplicates>[0],
+    (state.items as CollapseDuplicatesItem[]) ?? [],
+  );
+}
+
 function decideKeystrokeLauncher(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
   const state = asRecord(c.state);
   const prefix = String(state.typed_prefix ?? "");
@@ -773,6 +786,8 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decideConventionLint_(c, answers);
     case "policy-doc-check":
       return decidePolicyDocCheck_(c, answers);
+    case "collapse-duplicates":
+      return decideCollapseDuplicates_(c, answers);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -918,6 +933,8 @@ function questionsFor(c: FixtureCase) {
       return conventionLintQuestions((state.conventions as Convention[]) ?? []);
     case "policy-doc-check":
       return policyDocCheckQuestions((state.requirements as PolicyRequirement[]) ?? []);
+    case "collapse-duplicates":
+      return collapseDuplicatesQuestions((state.items as CollapseDuplicatesItem[]) ?? []);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);

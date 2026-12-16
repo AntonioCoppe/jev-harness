@@ -10,7 +10,7 @@ Folders under `recipes/` use stable category IDs from `research/taxonomy.md`.
 | `row-judgment/` | row-semantic-match, passage-keep-drop (+ batch helpers) |
 | `confidence-front-door/` | model-router, alert-gate, inbox-triage, incident-severity, oncall-page, cyber-alert-triage, expense-approval, claims-triage, taxonomy-rollup |
 | `verify-gate/` | llm-verifier, injection-check, tool-call-allowlist, ship-gate, shell-command-gate, agent-stuck-drift, pr-risk-gate, done-claim-check, citation-support, invoice-match-gate, agent-trace-review, convention-lint, policy-doc-check, edge-content-mod |
-| `composite-rubric/` | rubric-scorer, swarm-consensus, entity-pair-merge |
+| `composite-rubric/` | rubric-scorer, swarm-consensus, entity-pair-merge, collapse-duplicates |
 | `live-multi-judgment/` | typewriter-panel, ticket-fanout |
 | `semantic-find/` | line-semantic-find, span-pick |
 | `high-freq-reflex/` | mm-buy-sell, hot-path-allow, order-allow-deny, fraud-score-gate, rtb-bid-gate |
@@ -32,3 +32,5 @@ Crazy-fast map: `research/crazy-fast-decisions.md`. Catalog `category` values ma
 **2026-09-25 (ecosystem sync #4):** added `done-claim-check`, `citation-support`, `invoice-match-gate` (verify-gate) and `passage-keep-drop` (row-judgment).
 
 **2026-09-25 (ecosystem sync #5):** added `tool-arg-dispatch` (candidate-action-selection), `expense-approval`, `claims-triage`, `taxonomy-rollup` (confidence-front-door), `entity-pair-merge` (composite-rubric), `agent-trace-review`, `convention-lint`, `policy-doc-check` (verify-gate).
+
+**2026-12-16 (ecosystem sync #6):** added `collapse-duplicates` (composite-rubric) — TypeSafe "collapse duplicates" pattern: one Noul per pair, keep the first of each set of copies (threshold 0.7).

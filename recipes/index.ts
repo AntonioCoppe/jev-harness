@@ -260,6 +260,20 @@ export {
 } from "./composite-rubric/entity-pair-merge.js";
 
 export {
+  collapseDuplicatesRecipe,
+  collapseDuplicatesQuestions,
+  decideCollapseDuplicates,
+  keptCollapseDuplicates,
+  runCollapseDuplicates,
+  copyKey,
+  COLLAPSE_DUPLICATES_THRESHOLD,
+  type CollapseDuplicatesAction,
+  type CollapseDuplicatesState,
+  type CollapseDuplicatesItem,
+  type CollapseDuplicatesQuestions,
+} from "./composite-rubric/collapse-duplicates.js";
+
+export {
   taxonomyRollupRecipe,
   taxonomyRollupQuestions,
   decideTaxonomyRollup,
