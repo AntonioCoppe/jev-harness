@@ -724,6 +724,20 @@ export const catalog = [
     tags: ["live", "fan-out", "support", "ticket"],
   },
   {
+    id: "notes-coverage-tick",
+    name: "Notes Coverage Tick",
+    category: "live-multi-judgment",
+    description:
+      "Live checklist tick: one Score per not-yet-covered criterion over the transcript so far → covered criterion ids (1-5 display score >= 2.5), previously covered ids stay covered.",
+    module: "recipes/live-multi-judgment/notes-coverage-tick.ts",
+    runner: "runNotesCoverageTick",
+    questions: [{ name: "coverage__<criterion-id>", kind: "score" }],
+    actions: ["<covered-ids, comma-separated>", "none"],
+    defaultMinConfidence: 0.5,
+    defaultOnLowConfidence: "review",
+    tags: ["live", "transcript", "checklist", "coverage", "teleprompter", "score", "fan-out", "live-multi-judgment"],
+  },
+  {
     id: "line-semantic-find",
     name: "Line Semantic Find",
     category: "semantic-find",

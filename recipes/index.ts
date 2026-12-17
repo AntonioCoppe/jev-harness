@@ -437,3 +437,19 @@ export {
   type CyberAlertAction,
   type CyberAlertState,
 } from "./confidence-front-door/cyber-alert-triage.js";
+
+export {
+  notesCoverageTickRecipe,
+  notesCoverageTickQuestions,
+  decideNotesCoverageTick,
+  coveredNotesCoverage,
+  pendingNotesCoverageCriteria,
+  runNotesCoverageTick,
+  coverageKey,
+  NOTES_COVERAGE_LEVELS,
+  NOTES_COVERAGE_COVERED_AT,
+  type NotesCoverageTickAction,
+  type NotesCoverageTickState,
+  type NotesCoverageCriterion,
+  type NotesCoverageTickQuestions,
+} from "./live-multi-judgment/notes-coverage-tick.js";

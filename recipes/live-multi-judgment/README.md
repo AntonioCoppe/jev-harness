@@ -8,3 +8,4 @@ Empirical category from `research/taxonomy.md` (cluster **C**).
 |---|---|
 | `typewriter-panel` | Live tone / clarity / urgency / AI-written / intent panel on a draft. |
 | `ticket-fanout` | Speculative multi-Q ticket briefing → route bucket or escalate. |
+| `notes-coverage-tick` | Live checklist tick: one Score per not-yet-covered criterion over the transcript so far → covered criterion ids (Intelliprompter shape). |

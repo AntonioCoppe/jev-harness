@@ -74,6 +74,11 @@ import {
   collapseDuplicatesQuestions,
   type CollapseDuplicatesItem,
 } from "../recipes/composite-rubric/collapse-duplicates.js";
+import {
+  decideNotesCoverageTick,
+  notesCoverageTickQuestions,
+  type NotesCoverageCriterion,
+} from "../recipes/live-multi-judgment/notes-coverage-tick.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -668,6 +673,15 @@ function decideCollapseDuplicates_(c: FixtureCase, answers: Record<string, AnyAn
   );
 }
 
+function decideNotesCoverageTick_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
+  const state = asRecord(c.state);
+  return decideNotesCoverageTick(
+    answers as unknown as Parameters<typeof decideNotesCoverageTick>[0],
+    (state.criteria as NotesCoverageCriterion[]) ?? [],
+    (state.covered as string[]) ?? [],
+  );
+}
+
 function decideKeystrokeLauncher(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
   const state = asRecord(c.state);
   const prefix = String(state.typed_prefix ?? "");
@@ -788,6 +802,8 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decidePolicyDocCheck_(c, answers);
     case "collapse-duplicates":
       return decideCollapseDuplicates_(c, answers);
+    case "notes-coverage-tick":
+      return decideNotesCoverageTick_(c, answers);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -935,6 +951,11 @@ function questionsFor(c: FixtureCase) {
       return policyDocCheckQuestions((state.requirements as PolicyRequirement[]) ?? []);
     case "collapse-duplicates":
       return collapseDuplicatesQuestions((state.items as CollapseDuplicatesItem[]) ?? []);
+    case "notes-coverage-tick":
+      return notesCoverageTickQuestions(
+        (state.criteria as NotesCoverageCriterion[]) ?? [],
+        (state.covered as string[]) ?? [],
+      );
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);

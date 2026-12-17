@@ -236,3 +236,40 @@ Hard rules: no invented APIs/numbers; not `/compact`; community metrics ≠ ours
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `collapse-duplicates` (new this run), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
+
+---
+
+## 2026-12-18 — sync #7
+
+**Time:** Fri Dec 18, 2026 ~00:35 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #6, 2026-12-16), including its "Research: new since last log" candidate list
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: clean clone on `origin/main` 6513950 (sync #6), clean after `git fetch`
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): still 7 patterns, 28 cookbooks, 5 Made-with-Jev demos (same set as sync #6). Read the candidate cookbooks in full or in part: [Intelliprompter](https://docs.typesafe.ai/cookbooks/intelliprompter), [Simple memory system](https://docs.typesafe.ai/cookbooks/basic_memory), [Twitch chat filter](https://docs.typesafe.ai/cookbooks/twitch_chat_filter), [Shopping cart](https://docs.typesafe.ai/cookbooks/cart_from_primitives), [Structure recovery](https://docs.typesafe.ai/cookbooks/autoformat), [Infinite cardinality choice](https://docs.typesafe.ai/cookbooks/infinite_cardinality_choice).
+- [Model changelog](https://docs.typesafe.ai/changelog.md): new entry **Jev 1.16** (December 16, 2026, `jev-1.16.0`), first LTSafe model; improved images and long-context handling (both still opt-in); answers and probabilities can shift between versions, so thresholds tuned on 1.14 / 1.13 should be re-evaluated before migrating. Jev 1.14 and 1.13 stay available.
+- [awesomejev.com](https://awesomejev.com/): "1321292 · 2026-12-17 · 1784 entries" (community count, not ours). Its source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`, 7,430 entries, generated 2026-12-17 14:42 UTC) filtered by `firstSeen` >= 2026-12-16: 45 entries (28 on Dec 16, 17 on Dec 17).
+- GitHub search: repos matching `jev` sorted by update time, and `typesafe` repos created since 2026-12-15 sorted by stars.
+- Public X: `api.fxtwitter.com` profile/timeline endpoints returned 404/500 this run, so @typesafeai and community posts were read through the public mirror [jev-x.com](https://jev-x.com/) (posts Dec 15–17) plus web search. user-X MCP not used.
+
+### Gap chosen (1)
+**`notes-coverage-tick`** (`live-multi-judgment`) — TypeSafe Intelliprompter cookbook with a demo video: the state is the full transcript so far, one Score per criterion not yet covered ("How completely has the speaker covered this criterion in `transcript`"), all in one request. Code marks a criterion covered when its score on the live app's 1–5 display scale (SDK score + 1) reaches 2.5, and a covered criterion stays covered and is left out of later ticks. Clean DecisionHarness fit (Score fan-out on one state, code owns the threshold and the one-way checklist), matches the `live-multi-judgment` shape (stream grows, independent Scores on the same state), and was not covered before (`policy-doc-check` checks requirements once; `typewriter-panel` scores fixed dimensions of a draft). Related community shape: [mgd34msu/meddpicc-wingman](https://github.com/mgd34msu/meddpicc-wingman) (live discovery call, checks off covered MEDDPICC elements), first seen in the registry on Dec 17.
+
+### Shipped
+- Recipe: `recipes/live-multi-judgment/notes-coverage-tick.ts` (one tick per call; the caller passes earlier ticks' covered ids back as `covered`)
+- Fixture: `eval/fixtures/notes-coverage-tick.jsonl` (4 offline cases): cookbook tick 1 (only "Say its name" covered → `c_0_0`); cookbook tick 4 (c_1_1 reaches 3.36 → four covered); cookbook tick 5 (c_2_0 at 2.01, below 2.5 → unchanged); tick 2 answers with low mocked confidence (→ `review`). Transcript, criteria and scores in the cookbook cases are the cookbook's published replay (TypeSafe, `jev-1.14.0`, not ours); fixture scores are stored on the SDK 0–4 scale. Mocked confidences are fixture values, not published.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/live-multi-judgment/README.md` and `recipes/PENDING.md`
+- `npm run build` clean; `notes-coverage-tick` fixture 4/4; full offline eval 207/207 across 53 files (baseline on origin/main: 203/203 across 52 files). No live timings.
+
+### Research: new since last log (candidates for future runs, none shipped)
+- Cookbooks still not mapped to a recipe: simple memory system (worth-remembering Noul at 0.5 after each call, memories added to later calls; needs a memory store outside one decision), Twitch chat filter (category Choice + toxic / spoiler Nouls → show / highlight / dim / hide / blur; near `edge-content-mod`), shopping cart shrinking-options loop (multi-step), infinite cardinality choice (three-step Noul → Noul → Choice search), structure recovery (two sequential requests: stitch lines, then classify blocks). Search rerank, SDE cascade and self-consistency stay deferred.
+- Image / Box cookbooks and demos (scanned vaccination record, OCR boxes, feeder-cam visit log): still need image input support in recipes. Jev 1.16 improves image handling, still opt-in.
+- Jev 1.16 (Dec 16): model release, not a recipe. Its changelog warns that probabilities can shift between versions; recipe thresholds taken from docs written on `jev-1.14.0` may need re-checking on 1.16 in a live run.
+- Community (awesomejev first seen Dec 16–17): more logo-hunt / visual search repos (need images); `nomanjack/smart-paste` (clipboard → form fields; possible span / field matching, near `span-pick`); `mgd34msu/meddpicc-wingman` (covered by this run's recipe shape); `jevgineer/jevhooks` (Claude Code shell command and turn-end checks; maps to `shell-command-gate`, `done-claim-check`); `qualixar/decision-layer` (task / tool / skill / review routing; maps to existing routers and gates); `ccastilhos/promptpacer` and `shark2202/jev-model-router` (effort / model routing; map to `model-router`); `grichardson36/beeper-spam-be-gone` (spam review; maps to `inbox-triage` / `edge-content-mod`); `yldm-ai/loom` (LLM writes copy, Jev judges; maps to verify gates). Feed / X timeline filters (`dfolloni82/x-filter`, `paolo-auletta/mute`, `musabgultekin/calmweb`) and ranked reading lists (`Eliot5566/paper-radar`) from sync #6 remain candidates.
+- @typesafeai posts Dec 16: Jev 1.16 launch thread (LTS, workspaces, enterprise features, regional endpoints preview). No new decision pattern.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `notes-coverage-tick` (new this run), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.

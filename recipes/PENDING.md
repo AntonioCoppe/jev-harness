@@ -11,7 +11,7 @@ Folders under `recipes/` use stable category IDs from `research/taxonomy.md`.
 | `confidence-front-door/` | model-router, alert-gate, inbox-triage, incident-severity, oncall-page, cyber-alert-triage, expense-approval, claims-triage, taxonomy-rollup |
 | `verify-gate/` | llm-verifier, injection-check, tool-call-allowlist, ship-gate, shell-command-gate, agent-stuck-drift, pr-risk-gate, done-claim-check, citation-support, invoice-match-gate, agent-trace-review, convention-lint, policy-doc-check, edge-content-mod |
 | `composite-rubric/` | rubric-scorer, swarm-consensus, entity-pair-merge, collapse-duplicates |
-| `live-multi-judgment/` | typewriter-panel, ticket-fanout |
+| `live-multi-judgment/` | typewriter-panel, ticket-fanout, notes-coverage-tick |
 | `semantic-find/` | line-semantic-find, span-pick |
 | `high-freq-reflex/` | mm-buy-sell, hot-path-allow, order-allow-deny, fraud-score-gate, rtb-bid-gate |
 | `agent-comm-harness/` | who-speaks-next, tool-gate, tool-exec-gate, message-route, swarm-consensus re-export *(pack)* |
@@ -34,3 +34,5 @@ Crazy-fast map: `research/crazy-fast-decisions.md`. Catalog `category` values ma
 **2026-09-25 (ecosystem sync #5):** added `tool-arg-dispatch` (candidate-action-selection), `expense-approval`, `claims-triage`, `taxonomy-rollup` (confidence-front-door), `entity-pair-merge` (composite-rubric), `agent-trace-review`, `convention-lint`, `policy-doc-check` (verify-gate).
 
 **2026-12-16 (ecosystem sync #6):** added `collapse-duplicates` (composite-rubric) — TypeSafe "collapse duplicates" pattern: one Noul per pair, keep the first of each set of copies (threshold 0.7).
+
+**2026-12-18 (ecosystem sync #7):** added `notes-coverage-tick` (live-multi-judgment) — TypeSafe Intelliprompter cookbook: one Score per not-yet-covered criterion over the transcript so far, covered when the 1-5 display score reaches 2.5, covered stays covered.
