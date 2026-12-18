@@ -453,3 +453,22 @@ export {
   type NotesCoverageCriterion,
   type NotesCoverageTickQuestions,
 } from "./live-multi-judgment/notes-coverage-tick.js";
+
+export {
+  chatFilterRecipe,
+  chatFilterQuestions,
+  decideChatFilter,
+  chatFilterRules,
+  runChatFilter,
+  CHAT_FILTER_RULES,
+  CHAT_FILTER_QUIET_RULES,
+  CHAT_FILTER_TOXIC_AT,
+  CHAT_FILTER_SPOILER_AT,
+  CHAT_FILTER_CATEGORIES,
+  type ChatFilterAction,
+  type ChatFilterState,
+  type ChatFilterRules,
+  type ChatRuleAction,
+  type ChatCategory,
+  type ChatFilterQuestions,
+} from "./row-judgment/chat-filter.js";

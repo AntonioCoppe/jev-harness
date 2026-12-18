@@ -7,7 +7,7 @@ Folders under `recipes/` use stable category IDs from `research/taxonomy.md`.
 | Folder | Contents |
 |---|---|
 | `candidate-action-selection/` | candidate-action-select, browser-next-action, tool-picker, tool-arg-dispatch, skill-roster-pick, stop-or-continue, esports-reflex |
-| `row-judgment/` | row-semantic-match, passage-keep-drop (+ batch helpers) |
+| `row-judgment/` | row-semantic-match, passage-keep-drop, chat-filter (+ batch helpers) |
 | `confidence-front-door/` | model-router, alert-gate, inbox-triage, incident-severity, oncall-page, cyber-alert-triage, expense-approval, claims-triage, taxonomy-rollup |
 | `verify-gate/` | llm-verifier, injection-check, tool-call-allowlist, ship-gate, shell-command-gate, agent-stuck-drift, pr-risk-gate, done-claim-check, citation-support, invoice-match-gate, agent-trace-review, convention-lint, policy-doc-check, edge-content-mod |
 | `composite-rubric/` | rubric-scorer, swarm-consensus, entity-pair-merge, collapse-duplicates |
@@ -36,3 +36,5 @@ Crazy-fast map: `research/crazy-fast-decisions.md`. Catalog `category` values ma
 **2026-12-16 (ecosystem sync #6):** added `collapse-duplicates` (composite-rubric) — TypeSafe "collapse duplicates" pattern: one Noul per pair, keep the first of each set of copies (threshold 0.7).
 
 **2026-12-18 (ecosystem sync #7):** added `notes-coverage-tick` (live-multi-judgment) — TypeSafe Intelliprompter cookbook: one Score per not-yet-covered criterion over the transcript so far, covered when the 1-5 display score reaches 2.5, covered stays covered.
+
+**2026-12-18 (ecosystem sync #8):** added `chat-filter` (row-judgment) — TypeSafe Twitch chat filter cookbook: category Choice + toxic / spoiler Nouls per message, code applies toxic hide (0.7) → category hide → spoiler blur (0.7) → category rule.

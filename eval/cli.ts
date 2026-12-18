@@ -79,6 +79,12 @@ import {
   notesCoverageTickQuestions,
   type NotesCoverageCriterion,
 } from "../recipes/live-multi-judgment/notes-coverage-tick.js";
+import {
+  decideChatFilter,
+  chatFilterQuestions,
+  chatFilterRules,
+  type ChatFilterRules,
+} from "../recipes/row-judgment/chat-filter.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -673,6 +679,14 @@ function decideCollapseDuplicates_(c: FixtureCase, answers: Record<string, AnyAn
   );
 }
 
+function decideChatFilter_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
+  const state = asRecord(c.state);
+  return decideChatFilter(
+    answers as unknown as Parameters<typeof decideChatFilter>[0],
+    chatFilterRules(state.rules as Partial<ChatFilterRules> | undefined),
+  );
+}
+
 function decideNotesCoverageTick_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
   const state = asRecord(c.state);
   return decideNotesCoverageTick(
@@ -804,6 +818,8 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decideCollapseDuplicates_(c, answers);
     case "notes-coverage-tick":
       return decideNotesCoverageTick_(c, answers);
+    case "chat-filter":
+      return decideChatFilter_(c, answers);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -956,6 +972,8 @@ function questionsFor(c: FixtureCase) {
         (state.criteria as NotesCoverageCriterion[]) ?? [],
         (state.covered as string[]) ?? [],
       );
+    case "chat-filter":
+      return chatFilterQuestions();
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);

@@ -273,3 +273,40 @@ Hard rules: no invented APIs/numbers; not `/compact`; community metrics ≠ ours
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `notes-coverage-tick` (new this run), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
+
+---
+
+## 2026-12-18 — sync #8
+
+**Time:** Fri Dec 18, 2026 ~16:45 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #7, 2026-12-18 ~00:35), including its "Research: new since last log" candidate list
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: fresh clone under `/workspace/jev-sync-dec18` on `origin/main` 1e6eaa1 (sync #7); the older `/workspace/jev-harness` checkout was not touched
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): still 7 patterns, 28 cookbooks, 5 Made-with-Jev demos (same set as sync #6/#7). Re-read the [Twitch chat filter](https://docs.typesafe.ai/cookbooks/twitch_chat_filter) and [Simple memory system](https://docs.typesafe.ai/cookbooks/basic_memory) cookbooks, and the section lists of [Shopping cart](https://docs.typesafe.ai/cookbooks/cart_from_primitives), [Infinite cardinality choice](https://docs.typesafe.ai/cookbooks/infinite_cardinality_choice) and [Structure recovery](https://docs.typesafe.ai/cookbooks/autoformat).
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026, `jev-1.16.0`). No new release.
+- [awesomejev.com](https://awesomejev.com/): "70bf2c8 · 2026-12-18 · 1791 entries" (community count, not ours). Its source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`, 7,440 entries, generated 2026-12-18 14:17 UTC) filtered by `firstSeen` = 2026-12-18: 10 new entries (Dec 17 had 17, all listed by sync #7).
+- GitHub search: repos matching `jev` and `typesafe` sorted by update time, and `jev` repos created since 2026-12-17 sorted by stars.
+- Public X: `api.fxtwitter.com` still returns 404, so posts were read through the public mirror [jev-x.com](https://jev-x.com/) (popular picks; newest posts shown are Dec 17, none dated Dec 18 yet) plus web search. user-X MCP not used.
+
+### Gap chosen (1)
+**`chat-filter`** (`row-judgment`) — TypeSafe Twitch chat filter cookbook with a Chrome extension demo video: one request per chat message, state = stream (title, game) + message (user, text), three questions in that request: a category `Choice` (question / hype / conversation / backseat / spam), a `toxic` Noul and a `spoiler` Noul. Code applies three checks in order: toxic >= 0.7 → `hide (toxic)`; the category's rule is `hide` → `hide (<category>)`; spoiler >= 0.7 → `blur (spoiler)`; otherwise the category's rule (show / highlight / dim). Rules can change without a new request (the cookbook's QUIET rules hide hype and dim conversation). Clean DecisionHarness fit (one request, fan-out of one Choice and two Nouls, code owns the ordered rules and thresholds), maps the same questions over every message (`row-judgment`), and was not covered before: `edge-content-mod` is generic allow / warn / review / block moderation with hate / sexual / self-harm / spam Nouls and no category-rule table, spoiler check or blur action. Sync #7 had listed it as "near `edge-content-mod`"; on reading the cookbook it is a distinct shape.
+
+### Shipped
+- Recipe: `recipes/row-judgment/chat-filter.ts` (one message per call; optional `rules` in the state override the cookbook's default rules)
+- Fixture: `eval/fixtures/chat-filter.jsonl` (7 offline cases): cookbook backseat sample (backseat 1.00 → `hide (backseat)`); cookbook spoiler sample (conversation 0.67, spoiler 0.95 → `blur (spoiler)`); cookbook banter sample (toxic 0.28 → `show`); cookbook question message (→ `highlight`); QUIET rules on the cookbook's "PogChamp" hype line (→ `hide (hype)`) and on the banter line (→ `dim`); low mocked confidence (→ `review`). Stream, messages, category probabilities and toxic / spoiler values in the three `cf-*-cookbook` cases are the cookbook's published sample output (TypeSafe, not ours). Mocked Choice confidences and all mocked values in the question, quiet-rules and low-confidence cases are fixture values, not published; their expected actions are the cookbook's printed results for those messages.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/row-judgment/README.md` and `recipes/PENDING.md`
+- `npm run build` clean; `chat-filter` fixture 7/7; full offline eval 214/214 across 54 files (baseline on origin/main: 207/207 across 53 files). No live timings.
+
+### Research: new since last log (candidates for future runs, none shipped)
+- Cookbooks still not mapped to a recipe: simple memory system (a worth-remembering Noul at 0.5 asked after each call, on the original request plus Jev's answer; saved memories are added to later calls. The gate itself is one Noul, but it runs after the main call and needs a memory store outside one decision), shopping cart shrinking-options loop (multi-step), infinite cardinality choice (three-step Noul → Noul → Choice search), structure recovery (two sequential requests: stitch lines, then classify blocks). Search rerank, SDE cascade and self-consistency stay deferred.
+- Image / Box cookbooks and demos (scanned vaccination record, OCR boxes, feeder-cam visit log; community `kjaymiller/jev-box-demo`): still need image input support in recipes.
+- Community (awesomejev first seen Dec 18): `arcurirafael/court-record-map` (Jev classifies case-file passages and checks the drafted map against them; near `citation-support` / `passage-keep-drop`), `awesamarth/jevdrive` and `ivanvanderbyl/browser-harness` (computer use / browser action picking; map to `browser-next-action`), `slavabars/decision-cascade` (self-hosted cheap → strong cascade engine; backend, not a recipe), `CinarAksoy/JevKit` (decision infrastructure SDK), `chauvoluuhuong/jev-classify-poc` (classification playground), `jcarlosrodicio/subq-vs-jev` (long-context benchmark). GitHub search, created Dec 17–18: `its-bismay/relay-support` (support triage; maps to `inbox-triage`), `ZephyrDeng/cua-decision` (bounded window automation; maps to `browser-next-action`), `agent-labs-dev/fastbrowse`, `sakamoto66/wiz-browser` (browser agents), `kotikkonstantin/jev-hybrid-search-benchmark` (FiQA rerank of Jev 1.16 vs a cross-encoder; relevant to the deferred search rerank). None adds a decision shape not already covered or deferred.
+- Feed / X timeline filters (`dfolloni82/x-filter`, `paolo-auletta/mute`, `musabgultekin/calmweb`), ranked reading lists (`Eliot5566/paper-radar`) and `nomanjack/smart-paste` from earlier runs remain candidates.
+- X (jev-x.com): pg-jev post (Dec 17, SQL functions over Jev; maps to `row-judgment`), jevdrive thread (Dec 17). No new decision pattern.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `chat-filter` (new this run), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
