@@ -525,6 +525,30 @@ export const catalog = [
     tags: ["chat", "moderation", "twitch", "live", "spoiler", "filter", "row-judgment"],
   },
   {
+    id: "generative-ui",
+    name: "Generative UI",
+    category: "live-multi-judgment",
+    description:
+      "As-you-type UI: one Noul per component + out-of-scope Noul + field Choices + 'value given' Nouls → show (> 0.7) / chip (0.3–0.7) / hide, LLM offer or keep typing, fill fields only when said > 0.7.",
+    module: "recipes/live-multi-judgment/generative-ui.ts",
+    runner: "runGenerativeUi",
+    questions: [
+      { name: "<component-id>", kind: "noul" },
+      { name: "out_of_scope", kind: "noul" },
+      { name: "<field-id>", kind: "choice" },
+      { name: "<field-id>_said", kind: "noul" },
+    ],
+    actions: [
+      "show:<ids>|chip:<ids>|fill:<field>=<option>",
+      "llm",
+      "keep_typing",
+      "keep_typing|chip:<ids>",
+    ],
+    defaultMinConfidence: 0.5,
+    defaultOnLowConfidence: "review",
+    tags: ["generative-ui", "forms", "as-you-type", "fan-out", "live", "live-multi-judgment"],
+  },
+  {
     id: "tool-arg-dispatch",
     name: "Tool Arg Dispatch",
     category: "candidate-action-selection",

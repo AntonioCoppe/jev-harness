@@ -38,3 +38,5 @@ Crazy-fast map: `research/crazy-fast-decisions.md`. Catalog `category` values ma
 **2026-12-18 (ecosystem sync #7):** added `notes-coverage-tick` (live-multi-judgment) — TypeSafe Intelliprompter cookbook: one Score per not-yet-covered criterion over the transcript so far, covered when the 1-5 display score reaches 2.5, covered stays covered.
 
 **2026-12-18 (ecosystem sync #8):** added `chat-filter` (row-judgment) — TypeSafe Twitch chat filter cookbook: category Choice + toxic / spoiler Nouls per message, code applies toxic hide (0.7) → category hide → spoiler blur (0.7) → category rule.
+
+**2026-12-18 (ecosystem sync #9):** added `generative-ui` (live-multi-judgment) — TypeSafe "Generative UI with Jev" demo: one Noul per component + out-of-scope Noul + field Choices + "value given" Nouls per typing pause; code applies the truth table show (> 0.7) / chip (0.3–0.7) / hide, LLM offer or keep typing when nothing shows, and fills a field only when its component shows and its said Noul > 0.7.

@@ -310,3 +310,39 @@ Hard rules: no invented APIs/numbers; not `/compact`; community metrics ≠ ours
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `chat-filter` (new this run), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
+
+---
+
+## 2026-12-18 — sync #9
+
+**Time:** Fri Dec 18, 2026 ~20:40 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #8, 2026-12-18 ~16:45), including its candidate list
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` reset to `origin/main` 2ec7aa4 (sync #8)
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): 7 patterns, 36 cookbook entries, 5 Made-with-Jev demos. Same pages as before; earlier entries counted cookbooks as 28, which looks like a different counting of the same list. No new page found.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026). No new release.
+- [awesomejev.com](https://awesomejev.com/): still "70bf2c8 · 2026-12-18 · 1791 entries" (community count, not ours). Source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`, 7,440 entries, generated 2026-12-18 14:17 UTC) has not refreshed since sync #8, so no new `firstSeen` entries.
+- GitHub search: repos matching `jev` or `typesafe` created after 2026-12-18 15:30 UTC, and `jev` / `typesafe` repos sorted by update time.
+- Public X: `api.fxtwitter.com` still 404; read the public mirror [jev-x.com](https://jev-x.com/) picks data (newest post shown is Dec 18 07:30 UTC, before sync #8). user-X MCP not used.
+
+### Gap chosen (1)
+**`generative-ui`** (`live-multi-judgment`) — TypeSafe [Generative UI with Jev](https://docs.typesafe.ai/demos/generative-ui) demo (with demo video), one of the 5 Made-with-Jev demos and not mapped to a recipe before. Each time the user stops typing, one request asks one Noul per UI component, an out-of-scope Noul, one Choice per form field over options the app supplies, and one Noul per field value asking whether the message gives it (speculative fan-out). Code applies the demo's truth table: component Noul > 0.7 → show; 0.3 to 0.7 → suggestion chip; < 0.3 → hide; shown components ordered by probability, ones already on screen keep their place; no component shown and out-of-scope > 0.7 → offer an LLM answer; none shown otherwise → ask the user to keep typing; a field is filled only when its component is shown and its "said" Noul > 0.7. Clean DecisionHarness fit (one request, fan-out, code owns thresholds and the screen plan). Distinct from `typewriter-panel`, which scores a draft and does not pick components or fill fields.
+
+### Shipped
+- Recipe: `recipes/live-multi-judgment/generative-ui.ts`. Defaults are the five components and the expense-amount field from the demo's published cut-down script (the full demo has eight components; the other three are not named in the script, so they are not included). Callers can pass their own `components` and `fields`, and `on_screen` for the previous tick. Action is one string: `show:<ids>|chip:<ids>|fill:<field>=<option>` or `llm` / `keep_typing[|chip:<ids>]`.
+- Adaptation: the demo says components already on screen keep their place without spelling out the ordering rule. The recipe keeps previously shown components in their previous order, then appends newly shown ones by probability (ties keep input order). Chips are ordered by probability.
+- Fixture: `eval/fixtures/generative-ui.jsonl` (7 offline cases): demo default message (time-off and expense forms shown, team calendar and manager chips, amount filled); "I need to take Friday off" (leave form shown, no amount filled); thank-you note (→ `llm`); partial "Can I" (→ `keep_typing` with a chip); expense with no amount given (form shown, nothing filled); previous tick with the expense form on screen (keeps its place); low mocked confidence (→ `review`). Messages come from the demo page; all mocked probabilities are fixture values, not published. The demo publishes no per-question probabilities.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/live-multi-judgment/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `generative-ui` fixture 7/7; full offline eval 221/221 across 55 files (baseline on origin/main: 214/214 across 54 files). No live timings.
+
+### Research: new since last log (none shipped besides the gap above)
+- GitHub, created after sync #8: `copyleftdev/gavel` (19:36 UTC; `jif`, a grep-like filter that asks Jev one yes/no, Choice or Score question per record; maps to `row-semantic-match` / `row-judgment`), `montnyc/jev-hilbert` (18:07 UTC; finds a logo among 1,461 icons by asking Jev which image piece holds it; image input, which recipes do not support yet), `Mr-yums/n8n-email-triage` (17:48 UTC; rules → Jev category with 0.85 confidence threshold → Claude; maps to `inbox-triage`), `DeluxeRaph/llm-routing-lab` (17:30 UTC; router benchmark), `ACs-del/n8n-nodes-jevmodel` (16:09 UTC; n8n node). None adds a decision shape not already covered.
+- X (jev-x.com): no posts newer than sync #8 in the picks data.
+- Still open from earlier runs: simple memory system, shopping cart loop, infinite cardinality choice, structure recovery (multi-step); search rerank, SDE cascade, self-consistency (deferred); image / Box cookbooks (need image input); "Classification using confidence" (one Choice over 75 groups, report the division when confidence < 0.9) overlaps `taxonomy-rollup`, which asks a parent and a leaf Choice; content audit demo (45 questions per page, dashboard) is fan-out reporting, close to `ticket-fanout`.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `generative-ui` (new this run), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.

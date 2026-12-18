@@ -85,6 +85,11 @@ import {
   chatFilterRules,
   type ChatFilterRules,
 } from "../recipes/row-judgment/chat-filter.js";
+import {
+  decideGenerativeUi,
+  generativeUiQuestions,
+  type GenerativeUiState,
+} from "../recipes/live-multi-judgment/generative-ui.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -687,6 +692,13 @@ function decideChatFilter_(c: FixtureCase, answers: Record<string, AnyAnswer>): 
   );
 }
 
+function decideGenerativeUi_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
+  return decideGenerativeUi(
+    answers as unknown as Parameters<typeof decideGenerativeUi>[0],
+    asRecord(c.state) as unknown as GenerativeUiState,
+  );
+}
+
 function decideNotesCoverageTick_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
   const state = asRecord(c.state);
   return decideNotesCoverageTick(
@@ -820,6 +832,8 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decideNotesCoverageTick_(c, answers);
     case "chat-filter":
       return decideChatFilter_(c, answers);
+    case "generative-ui":
+      return decideGenerativeUi_(c, answers);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -974,6 +988,8 @@ function questionsFor(c: FixtureCase) {
       );
     case "chat-filter":
       return chatFilterQuestions();
+    case "generative-ui":
+      return generativeUiQuestions(asRecord(c.state) as unknown as GenerativeUiState);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
