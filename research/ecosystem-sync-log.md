@@ -346,3 +346,38 @@ Hard rules: no invented APIs/numbers; not `/compact`; community metrics ≠ ours
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `generative-ui` (new this run), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
+
+
+---
+
+## 2026-12-19 — sync #10
+
+**Time:** Sat Dec 19, 2026 ~00:35 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #9, 2026-12-18 ~20:40), including its candidate list
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 0dd7c52 (sync #9)
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): same 7 patterns, 36 cookbooks, 5 demos as sync #9. No new page.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026).
+- [TypeSafe blog](https://typesafe.ai/blog): same post list, latest model post is Jev 1.16. No new cookbook or demo.
+- [awesomejev.com](https://awesomejev.com/): still "70bf2c8 · 2026-12-18 · 1791 entries" (community count, not ours). Registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`) still generated 2026-12-18 14:17 UTC, 7,440 entries, so no new `firstSeen` entries.
+- GitHub search: repos matching `jev` or `typesafe` created after 2026-12-18 19:30 UTC, plus `jev` repos pushed after that time.
+- Public X: `api.fxtwitter.com` search is unavailable (503), single-post reads work. [jev-x.com](https://jev-x.com/) data updated 2026-12-18 23:33 UTC; newest post in it is Dec 18 16:57 UTC (ShrivuShankar, decision models on an internal email security benchmark), before sync #9. No newer X post found.
+
+### New since last log
+- `clairehucodes/saber-duel` (19:44 UTC; human vs Jev drawing game). The artist side sends the target and a text list of existing marks, and asks three Choices in one request (next mark shape, center on a 5x5 grid, size); the state says the three answers describe one action. The judge side asks one Choice per drawing to identify it. Closest existing shape is `candidate-action-select` / `esports-reflex` (pick the next game action). It is a small repo with no README and no published thresholds or sample outputs, so it is not a clear enough gap to ship a recipe yet. Candidate if it gets docs.
+- `openCoreEMR/hermes-snap-judge` (20:59 UTC; README on branch `initial-plugin`): Hermes smart-approval plugin. One Choice over APPROVE / DENY / ESCALATE for a flagged shell command, approve only at or above a confidence cutoff (default 0.7), failures escalate. Maps to `shell-command-gate`.
+- `xenstar/ego-decision` (20:10 UTC): Jev picks the next browser operation and target for Ego Lite. Maps to `browser-next-action`. Its 1.91x figure is the repo's own benchmark, not ours.
+- `devanshupathak9/orderdesk` (20:06 UTC): support and refund agent using Jev Nouls for input guardrail, routing and output guardrail. Maps to `injection-check` and `model-router`.
+- `bcharleson/jev-marketing-playbook` (22:41 UTC): proposed marketing plays (reply processing, ads review, inbound routing). Proposed workflows only, no demo or measured results. Routing shapes already covered by `inbox-triage` / `message-route`.
+- `AzizMuminov/open-skydive` (created Dec 16, pushed 22:42 UTC): voice control of a Mac; one request with about 22 questions (is it a command, finished, which action, which thing, which app, risky, ...), screenshot request only when needed. Multi-step computer-use loop; per-step picks map to `candidate-action-select` / `browser-next-action`.
+- `JevinsonE/JevinsonE.github.io`: portfolio page, not relevant.
+
+### Shipped
+- Nothing this run. No new item is a clear gap with a public demo and a decision shape not already covered.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
