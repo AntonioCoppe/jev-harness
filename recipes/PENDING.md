@@ -40,3 +40,5 @@ Crazy-fast map: `research/crazy-fast-decisions.md`. Catalog `category` values ma
 **2026-12-18 (ecosystem sync #8):** added `chat-filter` (row-judgment) — TypeSafe Twitch chat filter cookbook: category Choice + toxic / spoiler Nouls per message, code applies toxic hide (0.7) → category hide → spoiler blur (0.7) → category rule.
 
 **2026-12-18 (ecosystem sync #9):** added `generative-ui` (live-multi-judgment) — TypeSafe "Generative UI with Jev" demo: one Noul per component + out-of-scope Noul + field Choices + "value given" Nouls per typing pause; code applies the truth table show (> 0.7) / chip (0.3–0.7) / hide, LLM offer or keep typing when nothing shows, and fills a field only when its component shows and its said Noul > 0.7.
+
+**2026-12-25 (ecosystem sync #11):** added prompt-coach (live-multi-judgment) from sfrieson/prompt-coach: one request with 16 Nouls and one size Score over a draft agent prompt; code applies 0.6/0.4 hysteresis, combines answers into seven checklist parts, and uses task size to decide which parts are required, worth adding, or optional. is_task below 0.4 means not_a_task.

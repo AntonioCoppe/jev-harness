@@ -381,3 +381,50 @@ Hard rules: no invented APIs/numbers; not `/compact`; community metrics ≠ ours
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. No timings recorded; needs a live run with `TYPESAFE_API_KEY`.
+
+
+---
+
+## 2026-12-25 — sync #11
+
+**Time:** Fri Dec 25, 2026 ~00:40 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #10, 2026-12-19 ~00:35), including its candidate list
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 7637b58 (sync #10). No later sync entry was on main.
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): same 7 patterns, and the same cookbook and demo pages as sync #10, including Generative UI, Intelliprompter, and Twitch chat filter. No new page found.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026).
+- [TypeSafe blog](https://typesafe.ai/blog): latest model post is still Jev 1.16. No new cookbook or demo.
+- [awesomejev.com](https://awesomejev.com/): "7bb0e46 · 2026-12-24 · 1800 entries" (community count, not ours). Source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`, 7,482 entries, generated 2026-12-23 15:17 UTC) compared with the Dec 18 registry (7,440 entries, generated 2026-12-18 14:17 UTC): 42 entries not in the older registry, all with `firstSeen` from 2026-12-19 through 2026-12-23.
+- GitHub search: repos matching `jev` or `typesafe` created since 2026-12-18. This caught Dec 24 repos that the Dec 23 registry does not include, including [sfrieson/prompt-coach](https://github.com/sfrieson/prompt-coach) and [sfrieson/rogoff-prompt](https://github.com/sfrieson/rogoff-prompt).
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) day data: Dec 19 has 2 picked posts; Dec 20–23 have none; Dec 24–25 are not final and empty. Public X search since 2026-12-19 returned community posts, including the Dec 19 Switchback winner demo. user-X MCP not used. Nothing posted to X.
+
+### Gap chosen (1)
+**`prompt-coach`** (`live-multi-judgment`) — [sfrieson/prompt-coach](https://github.com/sfrieson/prompt-coach), created Dec 24, 2026. A local page judges a draft agent prompt each time typing pauses. One request asks 16 Nouls and one size Score. Code combines them into seven checklist parts (goal and why, quality bar, tools, room to change the plan, checking its work, delivery, how far to go alone). A yes starts at 0.6 and stays yes until it drops below 0.4. Task size (small / medium / large, with a 0.15 hysteresis lean) decides which parts are required, worth adding, or optional. `is_task` below 0.4 means the draft is not a task yet. Taking a stance either way can cover tools or freedom. Vague quality words make the quality bar "stronger" rather than done, when that part is not optional.
+
+This is a clear gap: public source with published questions, thresholds, and offline tests. It is not the same as `notes-coverage-tick` (one Score per transcript criterion, covered stays covered) or `typewriter-panel` (tone, clarity, urgency, AI-written, intent). The earlier [sfrieson/rogoff-prompt](https://github.com/sfrieson/rogoff-prompt) checklist (created the same day, about 14:45 UTC) uses one yes/no per checklist need, with 0.7 / 0.3 part thresholds, and does not add the size-dependent hysteresis rules. One recipe only.
+
+### Shipped
+- Recipe: `recipes/live-multi-judgment/prompt-coach.ts`. Question wording copied from the repo's `src/questions.ts`. Action is one string: `size:<size>|goal:<status>|...|missing:<n>`, or `not_a_task`, or `empty` when only unfilled starter `[blanks]` remain.
+- Fixture: `eval/fixtures/prompt-coach.jsonl` (10 offline cases) covering the repo's published offline-test rules: big build with only a goal, small fix, vague quality, stance either way, hysteresis keeping a check tick at 0.5, the same 0.5 without memory, skipped check, keyboard mash, unfilled starter, and low mocked confidence (`review`). Prompt texts are published examples from the repo. Mocked probabilities are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/live-multi-judgment/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `prompt-coach` fixture 10/10; full offline eval 231/231 across 56 files. No live timings.
+
+### Research: new since last log (not shipped besides the gap above)
+- [johnlindquist Switchback](https://jev-switchback.johnlindquist.here.now/), named winner on X on Dec 19: optical logo search using Score, Choice, Box, and Noul. Needs image / Box input, which the text recipes do not cover.
+- `SnakeO/omp-nudge` (Dec 24): Choice between an unperformed immediate action and a legitimate stop, nudge only when `probabilities.nudge` is at least 0.90. Maps to `stop-or-continue` / `done-claim-check`.
+- `49-Agents/browser-use-permission-layer` (Dec 23): two Nouls about sign-off and submit/commit, threshold 0.55, fail closed. Maps to `tool-exec-gate` / `browser-next-action` gating.
+- `anteloc/jdd` (Dec 22): Noul assertions that a document says something, default 0.7 / 0.3. Maps to `policy-doc-check`.
+- `StressTestor/pr-prism` (Dec 22): optional advisory Jev decisions over PR quality, duplicates, and risk. Overlaps `pr-risk-gate` and `collapse-duplicates`; advisory and off by default.
+- `RickTorresJr/jev-detect-ai` (Dec 19): two-stage AI-writing detector. Overlaps the `ai_written` judgment already on `typewriter-panel`.
+- `Kartik11082/NotifyMe` (Dec 24): watches a page until a natural-language condition becomes true. Page-change watch; not a distinct decision shape beyond a Noul gate.
+- `RobertKHawley/URL-sifter` (Dec 22): row and page Noul screens with expression combining. Maps to `row-semantic-match` / `passage-keep-drop`.
+- `ibnuh/Flow.Launcher.Plugin.JevFileSearch`: natural-language file rerank. Maps to semantic find / rerank, previously deferred.
+- Trading, SDK, client, and spam-mirror repos created in this window do not add a decision shape. Community performance claims in those repos are not ours.
+- Still open from earlier runs: simple memory system, shopping cart loop, infinite cardinality choice, structure recovery; search rerank, SDE cascade, self-consistency; image / Box cookbooks; `clairehucodes/saber-duel` still lacked docs in sync #10 and was not rechecked as a ship candidate.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `prompt-coach` (new this run), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.

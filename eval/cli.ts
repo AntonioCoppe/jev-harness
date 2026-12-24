@@ -90,6 +90,11 @@ import {
   generativeUiQuestions,
   type GenerativeUiState,
 } from "../recipes/live-multi-judgment/generative-ui.js";
+import {
+  decidePromptCoach,
+  promptCoachQuestions,
+  type PromptCoachState,
+} from "../recipes/live-multi-judgment/prompt-coach.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -699,6 +704,13 @@ function decideGenerativeUi_(c: FixtureCase, answers: Record<string, AnyAnswer>)
   );
 }
 
+function decidePromptCoach_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
+  return decidePromptCoach(
+    answers as unknown as Parameters<typeof decidePromptCoach>[0],
+    asRecord(c.state) as unknown as PromptCoachState,
+  );
+}
+
 function decideNotesCoverageTick_(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
   const state = asRecord(c.state);
   return decideNotesCoverageTick(
@@ -834,6 +846,8 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decideChatFilter_(c, answers);
     case "generative-ui":
       return decideGenerativeUi_(c, answers);
+    case "prompt-coach":
+      return decidePromptCoach_(c, answers);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -990,6 +1004,8 @@ function questionsFor(c: FixtureCase) {
       return chatFilterQuestions();
     case "generative-ui":
       return generativeUiQuestions(asRecord(c.state) as unknown as GenerativeUiState);
+    case "prompt-coach":
+      return promptCoachQuestions();
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);

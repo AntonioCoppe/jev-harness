@@ -495,3 +495,19 @@ export {
   type GenerativeUiField,
   type GenerativeUiQuestions,
 } from "./live-multi-judgment/generative-ui.js";
+
+export {
+  promptCoachRecipe,
+  promptCoachQuestions,
+  decidePromptCoach,
+  decidePromptCoachParts,
+  runPromptCoach,
+  promptCoachWithoutBlanks,
+  promptCoachSizeOf,
+  PROMPT_COACH_ON,
+  PROMPT_COACH_OFF,
+  type PromptCoachAction,
+  type PromptCoachState,
+  type PromptCoachMemory,
+  type PromptCoachQuestions,
+} from "./live-multi-judgment/prompt-coach.js";
