@@ -1105,6 +1105,25 @@ export const catalog = [
     defaultOnLowConfidence: "proceed",
     tags: ["discord", "guardrail", "leaked-thinking", "memory", "verify-gate"],
   },
+  {
+    id: "z-machine-parser",
+    name: "Z-machine Parser",
+    category: "candidate-action-selection",
+    description:
+      "Translate a casual text-adventure command into a Z-machine verb and in-scope target. Bands on the chosen verb probability: >= 0.85 execute, 0.60-0.85 execute only examine/move else preview, < 0.60 or needs_clarification high asks the player.",
+    module: "recipes/candidate-action-selection/z-machine-parser.ts",
+    runner: "runZMachineParser",
+    questions: [
+      { name: "verb", kind: "choice" },
+      { name: "target", kind: "choice" },
+      { name: "command_fit", kind: "score" },
+      { name: "needs_clarification", kind: "noul" },
+    ],
+    actions: ["execute:<verb>:<target>", "preview:<verb>:<target>", "clarify"],
+    defaultMinConfidence: 0,
+    defaultOnLowConfidence: "proceed",
+    tags: ["games", "z-machine", "parser", "candidate-action-selection"],
+  },
 ] as const satisfies readonly RecipeCatalogEntry[];
 
 export function getRecipe(id: string): RecipeCatalogEntry | undefined {

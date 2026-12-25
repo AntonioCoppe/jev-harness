@@ -515,3 +515,51 @@ Band reading used in code: the page sample's gate confidence equals the chosen `
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `leaked-thinking-gate` (new this run), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+
+---
+
+## 2026-12-26 — sync #14
+
+**Time:** Sat Dec 26, 2026 ~00:50 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #13, 2026-12-25 ~20:50 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 88e231d (sync #13)
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): unchanged from the sync #13 snapshot. No new page found.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026).
+- [TypeSafe blog](https://typesafe.ai/blog): no new cookbook or demo post found.
+- [awesomejev.com](https://awesomejev.com/): still "7bb0e46 · 2026-12-24 · 1800 entries" (community count, not ours). Source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev)) latest commit still 276cf74, 2026-12-23 15:17 UTC.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): sync commit `b7fcd11` (2026-12-25 22:14 UTC) after `ae70d0b`. Newly listed and created in this window: [jblack541-sketch/agent-guard-jev](https://github.com/jblack541-sketch/agent-guard-jev). Other newly listed ids are older repos, plus HN story 51052794 "Jev 1.16", which points at the existing Jev 1.16 blog post.
+- [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) `19646b4` (2026-12-25 23:12 UTC): radar `added` count is 0.
+- [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) `5df7833` (2026-12-25 21:24 UTC) added older catalog rows (Aetheria, gmail-ai-spam, playwright-jev, and others pushed in September–December 2026). Not new builds since sync #13.
+- GitHub search: repos matching `jev` or `typesafe` created on or after 2026-12-25, and repos matching those terms pushed after 2026-12-25 19:40 UTC. No repo matching `jev` or `typesafe` was created or pushed on 2026-12-26.
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) `/api/days` crawl stamp is still 2026-12-19 08:00 UTC; Dec 20–25 day rows have no totals. Public X search since 2026-12-25 19:30 UTC found Jev 1.16 reposts and unrelated "Jev" name matches. No new TypeSafe demo post in that window. The Grue Z-machine demo was posted by [@allietheicon](https://x.com/allietheicon/status/2135885794523185280) on 2026-12-23, and [@boyuan_gao](https://x.com/boyuan_gao/status/2136177754081263909) linked the jev-llm.com use case on 2026-12-24. That page was already on the use-case listing before sync #13 and was not logged then. Nothing posted to X.
+
+### New since last log
+- [grdnkln/JevArrOperator](https://github.com/grdnkln/JevArrOperator) (created Dec 25 23:13 UTC): empty repository. No README or decision contract.
+- [Dwemer-Dynamics/CNA](https://github.com/Dwemer-Dynamics/CNA) (created Dec 25 21:30 UTC): wargame stage decisions choose among fixed tactical options (`initiative_order`, `operational_axis`, `air_focus`, `logistics_focus`), with a deterministic baseline score and fallback. Candidate-action selection, already covered by `candidate-action-select`. The README's ~165 ms figure is a community claim, not ours.
+- [jblack541-sketch/agent-guard-jev](https://github.com/jblack541-sketch/agent-guard-jev) (created Dec 25 20:16 UTC): Jev-style agent safety judge over an OpenAI-compatible chat endpoint. Questions: unsafe Noul, category Choice, severity Score, and a counterfeit-policy Noul. Hardened mode marks the action unsafe when the unsafe probability meets the threshold or the counterfeit-policy detector fires. Same verify-gate family as `injection-check` and `tool-exec-gate`. Not shipped this run.
+- [Jennifer249/jev-ai-resource](https://github.com/Jennifer249/jev-ai-resource) was already covered by sync #13.
+
+### Gap chosen (1)
+**`z-machine-parser`** (`candidate-action-selection`) — [jev-llm.com Z-machine text adventure](https://www.jev-llm.com/use-cases/z-machine-text-adventure/). Public demo with published questions: Choice `verb` (light / take / examine / move / drop / unsupported), Choice `target` (brass_lantern / keys / food / stream / building_exit / none), Score `command_fit` (none / low / medium / high), and Noul `needs_clarification`. Published bands: >= 0.85 synthesize and execute the strict command; 0.60–0.85 execute automatically only for reversible commands (`examine`, `move`), otherwise show the interpreted command before committing; < 0.60, or `needs_clarification` high, leave the game state unchanged and ask the player.
+
+This is a clear gap. It is not `tool-arg-dispatch` (tool plus closed-set arguments, clarify when an argument was not stated) and not `browser-next-action` (one next candidate plus a done Noul). The reversible-only middle band is the distinct policy. The page was published before sync #13, but it was not logged and no recipe covered it.
+
+Band reading: the page sample sets gate confidence to 0.89, and the FAQ says that sample scores the light/burn verb at 89%, so bands use the chosen `verb` probability. The sample's `command_fit` high probability is also 0.89, but the FAQ names the verb score. `command_fit` is asked and not used to override the verb band, because the published bands do not name it.
+
+The page says "needs_clarification high" and does not publish a numeric cutoff. The recipe treats that Noul as high when its probability is at least 0.5. That midpoint is an interpretation, not a published threshold. If `verb` is `unsupported` or `target` is `none`, code returns `clarify`, because there is no strict in-scope command to assemble.
+
+### Shipped
+- Recipe: `recipes/candidate-action-selection/z-machine-parser.ts`. Question wording copied from the demo page.
+- Action: `execute:<verb>:<target>`, `preview:<verb>:<target>`, or `clarify`.
+- Fixture: `eval/fixtures/z-machine-parser.jsonl` (10 offline cases), including the page's simulated sample and boundary cases at 0.85 and 0.60. Mocked probabilities other than that sample are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/candidate-action-selection/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `z-machine-parser` fixture 10/10; full offline eval 251/251 across 58 files. No live timings.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `z-machine-parser` (new this run), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.

@@ -524,3 +524,18 @@ export {
   type LeakedThinkingGateState,
   type LeakedThinkingGateQuestions,
 } from "./verify-gate/leaked-thinking-gate.js";
+
+export {
+  zMachineParserRecipe,
+  zMachineParserQuestions,
+  decideZMachineParser,
+  chosenVerbStrength,
+  runZMachineParser,
+  Z_MACHINE_CLEAR,
+  Z_MACHINE_PLAUSIBLE,
+  Z_MACHINE_CLARIFY_HIGH,
+  type ZMachineParserAction,
+  type ZMachineParserState,
+  type ZMachineParserQuestions,
+} from "./candidate-action-selection/z-machine-parser.js";
+

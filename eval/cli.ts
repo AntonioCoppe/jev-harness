@@ -99,6 +99,10 @@ import {
   decideLeakedThinkingGate,
   leakedThinkingGateQuestions,
 } from "../recipes/verify-gate/leaked-thinking-gate.js";
+import {
+  decideZMachineParser,
+  zMachineParserQuestions,
+} from "../recipes/candidate-action-selection/z-machine-parser.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -854,6 +858,8 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decidePromptCoach_(c, answers);
     case "leaked-thinking-gate":
       return decideLeakedThinkingGate(answers as unknown as Parameters<typeof decideLeakedThinkingGate>[0]);
+    case "z-machine-parser":
+      return decideZMachineParser(answers as unknown as Parameters<typeof decideZMachineParser>[0]);
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -1014,6 +1020,8 @@ function questionsFor(c: FixtureCase) {
       return promptCoachQuestions();
     case "leaked-thinking-gate":
       return leakedThinkingGateQuestions();
+    case "z-machine-parser":
+      return zMachineParserQuestions();
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
