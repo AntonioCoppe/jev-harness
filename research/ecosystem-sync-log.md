@@ -468,3 +468,50 @@ This is a clear gap: public source with published questions, thresholds, and off
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+
+---
+
+## 2026-12-25 — sync #13
+
+**Time:** Fri Dec 25, 2026 ~20:50 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #12, 2026-12-25 ~16:36 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` cb31990 (sync #12)
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): same patterns, cookbooks, and demos as sync #12, including Simple memory system, Shopping cart, Structure recovery, Infinite cardinality choice, Re-ranking, SDE cascade, Generative UI, Intelliprompter, and Twitch chat filter. No new page found.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026).
+- [TypeSafe blog](https://typesafe.ai/blog): latest model post is still Jev 1.16. No new cookbook or demo.
+- [awesomejev.com](https://awesomejev.com/): still "7bb0e46 · 2026-12-24 · 1800 entries" (community count, not ours). Source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev)) latest commit still 276cf74, 2026-12-23 15:17 UTC.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): latest sync commit still `ae70d0b` (2026-12-25 14:58 UTC), already covered by sync #12.
+- [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) `fe10268` (2026-12-25 19:24 UTC) newly listed older repos: DataZooDE/anofox-decide (created 2026-09-29), 0x7067/claude-jev (created 2026-09-18), mertkayacs/jevoss (created 2026-10-01). Not new builds since sync #12.
+- [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) `9276041` (2026-12-25 15:50 UTC) added older catalog rows (board-games, Dutygate, jev-email-sorter, and others created in August–September 2026). Not new builds since sync #12.
+- GitHub search: repos matching `jev` or `typesafe` created on 2026-12-25, plus repos matching those terms pushed after 2026-12-25 15:30 UTC.
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) `/api/days` still has no totals for Dec 20–25. Public X search since 2026-12-25 15:30 UTC. No post from @typesafeai in that window. Nothing posted to X.
+
+### New since last log
+- [jev-llm.com Discord leaked-thinking gate](https://www.jev-llm.com/use-cases/discord-leaked-thinking-gate/), linked by [@boyuan_gao](https://x.com/boyuan_gao/status/2136539594950922366) at 2026-12-25 19:08 UTC, replying to @twid's Jev 1.14 to 1.16 comparison. Public demo and published questions: one request with Choice `reply_action` (hold_and_rewrite / post_reply / review), Choice `leaked_thinking` (leaked / clean), and Choice `memory_action` (write_memory / skip_memory). Published bands: >= 0.85 apply the choice; 0.60–0.85 hold a doubtful draft and hold a doubtful memory line in a log; < 0.60, or `reply_action` = review, do not post and do not write memory automatically. The page sample is labeled a local simulation, not a live measurement. Its gate confidence 0.86 equals the chosen `reply_action` probability 0.86.
+- [kongenpei/decide-cli](https://github.com/kongenpei/decide-cli) (created Dec 25 16:45 UTC): CLI over yes/no, Choice, Score, and Box, plus a threshold gate with pass / fail / uncertain exit codes. A client for the primitives, not a new decision shape.
+- [Jennifer249/jev-ai-resource](https://github.com/Jennifer249/jev-ai-resource) (created Dec 25 19:29 UTC): one HTML page describing a yes/no, choice, and score playground. No decision contract.
+- [deobfed/JevilRAT](https://github.com/deobfed/JevilRAT) (created Dec 25 19:30 UTC): name match only ("Discord RAT"). Not a Jev recipe.
+- [@yurimikhin](https://x.com/yurimikhin/status/2136493597126168900) (Dec 25 16:05 UTC): robot asks Jev "is this Santa?" on each photo and drives up only if yes. Image yes/no gate; needs image input, and the yes/no gate shape is already covered.
+- [@sidneycur](https://x.com/sidneycur/status/2136499785255555552) pointed at a NerdSnipePod build where Jev sends requests to the right AI model. Model routing, already covered by `model-router` / `model-cost-router`.
+- [KutayDemiray/sobisect-replication](https://github.com/KutayDemiray/sobisect-replication) was created Dec 25 12:40 UTC, before sync #12, and pushed at 15:42 UTC. Offline replay of saved Jev and Clef Flash scores for bug-inducing-commit bisection. Not a new item since sync #12, and not a harness recipe.
+
+### Gap chosen (1)
+**`leaked-thinking-gate`** (`verify-gate`). Clear gap: public demo with published question wording and gate bands. It is not `llm-verifier` (general allow / revise / block on faithfulness, grounding, and jailbreak). The memory half is the earlier "is this chat line worth remembering at all?" Choice, not the deferred simple-memory cookbook store, and not the later memory-write check (supported / overreach / duplicate). One recipe only.
+
+Band reading used in code: the page sample's gate confidence equals the chosen `reply_action` probability, so bands use the probability of the chosen option. `reply_action` = review, or a reply probability below 0.60, holds both the draft and the memory line, matching the published low band. A middle reply band holds the draft. Memory otherwise follows its own band. `leaked_thinking` is reported and does not override `reply_action`, because the published action text drives the post decision from `reply_action`.
+
+### Shipped
+- Recipe: `recipes/verify-gate/leaked-thinking-gate.ts`. Question wording copied from the demo page.
+- Action: `reply:<post|hold_and_rewrite|hold_doubtful|review>|leak:<leaked|clean|unknown>|memory:<write|skip|hold_log|review>`.
+- Fixture: `eval/fixtures/leaked-thinking-gate.jsonl` (10 offline cases), including the page's simulated sample and boundary cases at 0.85 and 0.60. Mocked probabilities other than that sample are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/verify-gate/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `leaked-thinking-gate` fixture 10/10; full offline eval 241/241 across 57 files. No live timings.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `leaked-thinking-gate` (new this run), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.

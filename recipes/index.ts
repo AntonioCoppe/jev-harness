@@ -511,3 +511,16 @@ export {
   type PromptCoachMemory,
   type PromptCoachQuestions,
 } from "./live-multi-judgment/prompt-coach.js";
+
+export {
+  leakedThinkingGateRecipe,
+  leakedThinkingGateQuestions,
+  decideLeakedThinkingGate,
+  chosenStrength,
+  runLeakedThinkingGate,
+  LEAKED_THINKING_CLEAR,
+  LEAKED_THINKING_PLAUSIBLE,
+  type LeakedThinkingGateAction,
+  type LeakedThinkingGateState,
+  type LeakedThinkingGateQuestions,
+} from "./verify-gate/leaked-thinking-gate.js";

@@ -1085,6 +1085,26 @@ export const catalog = [
     defaultOnLowConfidence: "suppress",
     tags: ["agent-comm", "agent-comm-harness", "tools", "allowlist", "gate"],
   },
+  {
+    id: "leaked-thinking-gate",
+    name: "Leaked Thinking Gate",
+    category: "verify-gate",
+    description:
+      "Before a bot posts, reply_action (hold_and_rewrite / post_reply / review) plus leaked_thinking, and memory_action (write_memory / skip_memory). Bands: >= 0.85 apply, 0.60-0.85 hold, < 0.60 or reply review holds both.",
+    module: "recipes/verify-gate/leaked-thinking-gate.ts",
+    runner: "runLeakedThinkingGate",
+    questions: [
+      { name: "reply_action", kind: "choice" },
+      { name: "leaked_thinking", kind: "choice" },
+      { name: "memory_action", kind: "choice" },
+    ],
+    actions: [
+      "reply:<post|hold_and_rewrite|hold_doubtful|review>|leak:<leaked|clean|unknown>|memory:<write|skip|hold_log|review>",
+    ],
+    defaultMinConfidence: 0,
+    defaultOnLowConfidence: "proceed",
+    tags: ["discord", "guardrail", "leaked-thinking", "memory", "verify-gate"],
+  },
 ] as const satisfies readonly RecipeCatalogEntry[];
 
 export function getRecipe(id: string): RecipeCatalogEntry | undefined {
