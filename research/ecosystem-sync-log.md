@@ -428,3 +428,43 @@ This is a clear gap: public source with published questions, thresholds, and off
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `prompt-coach` (new this run), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+
+---
+
+## 2026-12-25 — sync #12
+
+**Time:** Fri Dec 25, 2026 ~16:36 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #11, 2026-12-25 ~00:40 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 38ece96 (sync #11)
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): same 7 patterns, and the same cookbook and demo pages as sync #11, including Simple memory system, Shopping cart, Structure recovery, Infinite cardinality choice, Re-ranking, SDE cascade, and Generative UI. No new page found.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026).
+- [TypeSafe blog](https://typesafe.ai/blog): no new cookbook or demo post found.
+- [awesomejev.com](https://awesomejev.com/): still "7bb0e46 · 2026-12-24 · 1800 entries" (community count, not ours). Source registry ([RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) `data/registry.json`) still generated 2026-12-23 15:17 UTC, 7,482 entries.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): compared entries after `abc24d3` (2026-12-25 05:56 +0800, before sync #11) with later sync commits through `ae70d0b` (2026-12-25 22:58 +0800). Newly listed repos created on Dec 25: `mraburke64/clef-spam-detection`, `camilothomas/jev-runway`, `alexandresm0581-ux/Arena-Jev-vs-Laya`. Other newly listed ids are older repos and older HN stories that re-entered the index.
+- GitHub search: repos matching `jev`, `typesafe`, or `system one` created on or after 2026-12-24, then kept those created at or after 2026-12-24 22:00 UTC.
+- Public X: [jev-x.com](https://jev-x.com/) `/api/days` crawl stamp is still 2026-12-19 08:00 UTC; Dec 20–25 day rows have no totals. Public X search since 2026-12-24 23:30 UTC found community posts, including [@GitTrend0x](https://x.com/GitTrend0x/status/2136454592762163377) (Dec 25 13:30 UTC) listing older projects (datawhalechina/jev-cookbook, OmniJev/Flide, QwenAudio/Qwen-Audio-Jev, FBddcz/embodied-jev, native-bond-lab/Jev-Interaction) and [@haoge6699](https://x.com/haoge6699/status/2136289074336157850) on AgriciDaniel/jev-seo (created 2026-09-22). No post from @typesafeai in that window. Nothing posted to X.
+
+### New since last log
+- [kzhrv/aur-diff-check](https://github.com/kzhrv/aur-diff-check) (created Dec 25 12:25 UTC): one Choice `security_triage` over `suspicious_behavior` / `needs_manual_review` / `no_obvious_red_flags` on an AUR or Tangled packaging diff. yay asks `[Y/n]` only when every changed base has `no_obvious_red_flags` probability strictly above 50%; otherwise `[y/N]`; a failed check needs the literal `proceed unchecked`. Public README, question text, and offline tests. This is a packaging-diff security triage, the same verify-gate shape as `pr-risk-gate` (diff risk → merge / changes / block) and `convention-lint` (diff → pass / warn / fail). Not a distinct DecisionHarness gap.
+- [coinksi/coink-freeplanfinder](https://github.com/coinksi/coink-freeplanfinder) (created Dec 24 23:04 UTC): three Score rubrics per search result (fit weight 45, quota 35, adoption 20), each 0–4, combined in code as a 0–100 score; confidence below 0.5 or missing official excerpts marks low confidence. Weighted composite scoring, already covered by `rubric-scorer`.
+- [camilothomas/jev-runway](https://github.com/camilothomas/jev-runway) (created Dec 25 07:30 UTC): starter README only, no published questions.
+- [Grabesss/odev7-refleks-katmani](https://github.com/Grabesss/odev7-refleks-katmani) (created Dec 25 10:28 UTC): bus-ticket UX picks one of 6 fixed interventions. The README says runtime uses a deterministic local softmax, not a live Jev call.
+- [alexandresm0581-ux/Arena-Jev-vs-Laya](https://github.com/alexandresm0581-ux/Arena-Jev-vs-Laya): simulated fake-vs-true demo; `app.js` labels the Jev side as simulated.
+- [mraburke64/clef-spam-detection](https://github.com/mraburke64/clef-spam-detection): one configurable spam Noul on Clef. Maps to spam / moderation gates already shipped (`inbox-triage`, `edge-content-mod`, `chat-filter`).
+- [zsd52780/TypeSafe-AI](https://github.com/zsd52780/TypeSafe-AI): generic Choice/Score/Noul caller skill, not a new decision shape.
+- [irr/seb-9](https://github.com/irr/seb-9), [pandakingpunc/megazeka-decision](https://github.com/pandakingpunc/megazeka-decision), [SSB-Coder/DWSP](https://github.com/SSB-Coder/DWSP): local or research decision models, not a harness recipe.
+- Crypto, stock, and Polymarket repos created in this window (`rhythmanbusnips/wbttqn`, `Spirittocrack/pcyibk`, `feralcloudshaft/onlrys`, `Trackergroknit/cvpoxy`) are trading or screening mirrors. Community figures are not ours.
+- [jmanhype/jevmax-anime-studio](https://github.com/jmanhype/jevmax-anime-studio): anime production skill fork. No Jev question contract found.
+- datawhalechina/jev-cookbook pushes today are course-site and Jev 1.16 doc updates, not a new harness shape.
+
+### Shipped
+- Nothing this run. No new item is a clear gap with a public demo and a decision shape not already covered.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
