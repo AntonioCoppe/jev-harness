@@ -539,3 +539,18 @@ export {
   type ZMachineParserQuestions,
 } from "./candidate-action-selection/z-machine-parser.js";
 
+export {
+  screenshotCalendarGatingRecipe,
+  screenshotCalendarGatingQuestions,
+  decideScreenshotCalendarGating,
+  chosenCalendarStrength,
+  runScreenshotCalendarGating,
+  CALENDAR_AUTO_ADD,
+  CALENDAR_PLAUSIBLE,
+  CALENDAR_COMPLETE,
+  CALENDAR_TIMEZONE_MAX,
+  type ScreenshotCalendarGatingAction,
+  type ScreenshotCalendarGatingState,
+  type ScreenshotCalendarGatingQuestions,
+} from "./confidence-front-door/screenshot-calendar-gating.js";
+

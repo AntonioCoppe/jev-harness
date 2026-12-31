@@ -1124,6 +1124,25 @@ export const catalog = [
     defaultOnLowConfidence: "proceed",
     tags: ["games", "z-machine", "parser", "candidate-action-selection"],
   },
+  {
+    id: "screenshot-calendar-gating",
+    name: "Screenshot Calendar Gating",
+    category: "confidence-front-door",
+    description:
+      "Gate a parsed screenshot event before a calendar write. Auto-add only when calendar_action is auto_add at >= 0.90, has_complete_event >= 0.90, and needs_timezone_check < 0.25. 0.60-0.90 opens a confirmation card. < 0.60 shows a manual edit sheet, or skips when calendar_action is skip.",
+    module: "recipes/confidence-front-door/screenshot-calendar-gating.ts",
+    runner: "runScreenshotCalendarGating",
+    questions: [
+      { name: "calendar_action", kind: "choice" },
+      { name: "has_complete_event", kind: "noul" },
+      { name: "ambiguity_risk", kind: "score" },
+      { name: "needs_timezone_check", kind: "noul" },
+    ],
+    actions: ["auto_add", "confirm", "manual_edit", "skip"],
+    defaultMinConfidence: 0,
+    defaultOnLowConfidence: "proceed",
+    tags: ["calendar", "screenshot", "gate", "confidence-front-door"],
+  },
 ] as const satisfies readonly RecipeCatalogEntry[];
 
 export function getRecipe(id: string): RecipeCatalogEntry | undefined {

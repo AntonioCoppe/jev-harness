@@ -563,3 +563,59 @@ The page says "needs_clarification high" and does not publish a numeric cutoff. 
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `z-machine-parser` (new this run), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+
+---
+
+## 2027-01-01 — sync #15
+
+**Time:** Fri Jan 1, 2027 ~00:50 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #14, 2026-12-26 ~00:50 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 4e793ab (sync #14). No later sync entry was on main.
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): new since the sync #14 snapshot: Best practices, Judgments not decisions, Decomposition, Structure state and questions, and the cookbook [Generative UI coffee ordering with Jev](https://docs.typesafe.ai/cookbooks/generative_ui.md). "How to build with TypeSafe" is no longer listed.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026). One added note: images and Box questions are off by default unless the request sends `TypeSafe-Danger-Zone-Images: true`.
+- [TypeSafe blog](https://typesafe.ai/blog): fetched. No separate new demo was identified beyond the docs index.
+- [awesomejev.com](https://awesomejev.com/): "cd2df39 · 2026-12-31 · 1811 entries" (community count, not ours). Sync #14 saw "7bb0e46 · 2026-12-24 · 1800 entries".
+- [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev): latest commit still 276cf74, 2026-12-23 15:17 UTC.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): latest sync commit `22bfded` (2026-12-31 22:01 UTC), 798 entries. The list churns between syncs.
+- [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) latest `0865106` (2026-12-31 21:38 UTC).
+- [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) latest `c8f25f9` (2026-12-31 16:32 UTC).
+- [jev-llm.com use-case sitemap](https://www.jev-llm.com/sitemap-use-cases.xml): lastmod 2026-12-31. Six use-case URLs are not in the sync #14 sitemap.
+- GitHub search: repos matching `jev` created on or after 2026-12-26: 134 results. Repos matching `typesafe` created in that window: 25. Many are name collisions.
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) `/api/days` still has no totals for Dec 20–31. Public X search since 2026-12-25 23:30 UTC. Nothing posted to X.
+
+### New since last log
+- [screenshot calendar gating](https://www.jev-llm.com/use-cases/screenshot-calendar-gating/) (sitemap lastmod 2026-12-31). Public demo. One request: Choice `calendar_action` (auto_add / confirm_with_user / skip), Noul `has_complete_event`, Score `ambiguity_risk`, Noul `needs_timezone_check`. Published bands: >= 0.90 auto-add only if `calendar_action` is auto_add, `has_complete_event` >= 0.90, and `needs_timezone_check` < 0.25; 0.60–0.90 open a prefilled confirmation card; < 0.60 do not auto-write, manual edit sheet if confirm_with_user, dismiss if skip. The page sample input is published; no sample answer JSON is shown before a run. Community benchmark figures on the page are not ours.
+- [task-shift routing](https://www.jev-llm.com/use-cases/task-shift-routing/) (2026-12-27). Compares the last and new human message: `task_shift` same_task / partial_shift / new_task, `shift_degree`, `reroute_mid_thread`. Distinct from `model-router`, which routes one prompt by difficulty. Not shipped this run.
+- [option-order bias audit](https://www.jev-llm.com/use-cases/option-order-bias-audit/) (2026-12-27). Pre-deploy audit of primacy bias: ship_as_is / average_both_orders / block_model. Not `ship-gate`, which judges one candidate output. Not shipped this run.
+- [agentic E2E test executor](https://www.jev-llm.com/use-cases/agentic-e2e-testing/) (2026-12-28). Choice `next_operation` select / tap / type / done / escalate, plus `needs_text_model` and `target_match_confidence`. Close to `browser-next-action`, which picks a candidate id and a done Noul. The operation-type gate is a narrower difference. Community timings on the page are not ours.
+- [page clutter removal](https://www.jev-llm.com/use-cases/page-clutter-removal/) (2026-12-30). DOM block remove / keep / unsure, with a reusable-rule Noul. Related to keep/drop filtering. Not shipped this run.
+- [winnow context sieve](https://www.jev-llm.com/use-cases/winnow-context-sieve/) (2026-12-30). Context sieve over tool results. Earlier syncs skipped winnow / compaction as out of scope, and this harness is not a /compact replacement. Skipped.
+- [Generative UI coffee ordering](https://docs.typesafe.ai/cookbooks/generative_ui.md). Official cookbook: after every few words, Nouls for add / about / remove, then drink and property Choices, and code adds, edits, or removes a drink only when the customer has said enough. Related to `generative-ui`, which shows or hides form components. Not shipped this run.
+- GitHub repos created since 2026-12-26 that describe a Jev decision, and were not chosen: `elvisdsz/pi-bash-approval` (bash approval, close to `shell-command-gate`), `thetombrider/badger-jev-guard` (tool-call check, close to `tool-exec-gate`), `bojieli/context-shield` (tool-output screen, context filtering), `seed-swap/pi-roam-triage` (finished-turn classification), `AlJ95/x-vagueness-signal` (vague-post classifier), `josefaidt/offensive-name-filter` (offensive-name check), `AntimatterReactor/chess-harness-jev` (chess move choice), `garrettsiegel/codex-jev-advisor` (model and effort suggestion). Clients, routers, benchmarks, and name collisions were not recipe gaps.
+
+### Gap chosen (1)
+**`screenshot-calendar-gating`** (`confidence-front-door`). Clear gap: public demo with published questions and numeric gate bands, and no existing recipe gates a parsed screenshot event before a calendar write.
+
+Band reading: the FAQ states the auto-add example as `calendar_action = auto_add >= 0.90`, so the band uses the chosen `calendar_action` probability. `ambiguity_risk` is asked and does not override the band, because the published bands do not name it.
+
+Interpretations, not published rules:
+- A high-confidence `skip` dismisses.
+- A high-confidence `auto_add` that fails the completeness or timezone check opens the confirmation card.
+- A high-confidence `confirm_with_user` opens the confirmation card.
+- A low-confidence `auto_add` maps to `manual_edit`, because the low band says not to auto-write and does not name that case.
+
+### Shipped
+- Recipe: `recipes/confidence-front-door/screenshot-calendar-gating.ts`. Question wording copied from the demo page.
+- Action: `auto_add` | `confirm` | `manual_edit` | `skip`.
+- Fixture: `eval/fixtures/screenshot-calendar-gating.jsonl` (11 offline cases), including the page's sample input and boundary cases at 0.90, 0.60, and timezone 0.25. Mocked probabilities are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/confidence-front-door/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `screenshot-calendar-gating` fixture 11/11; full offline eval 262/262 across 59 files. No live timings.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `screenshot-calendar-gating` (new this run), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
