@@ -107,6 +107,10 @@ import {
   decideScreenshotCalendarGating,
   screenshotCalendarGatingQuestions,
 } from "../recipes/confidence-front-door/screenshot-calendar-gating.js";
+import {
+  decideTaskShiftRouting,
+  taskShiftRoutingQuestions,
+} from "../recipes/confidence-front-door/task-shift-routing.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -866,6 +870,11 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
       return decideZMachineParser(answers as unknown as Parameters<typeof decideZMachineParser>[0]);
     case "screenshot-calendar-gating":
       return decideScreenshotCalendarGating(answers as unknown as Parameters<typeof decideScreenshotCalendarGating>[0]);
+    case "task-shift-routing":
+      return decideTaskShiftRouting(
+        answers as unknown as Parameters<typeof decideTaskShiftRouting>[0],
+        asRecord(c.state) as { new_task_type_maps_to_different_route?: boolean },
+      );
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -1030,6 +1039,8 @@ function questionsFor(c: FixtureCase) {
       return zMachineParserQuestions();
     case "screenshot-calendar-gating":
       return screenshotCalendarGatingQuestions();
+    case "task-shift-routing":
+      return taskShiftRoutingQuestions();
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);

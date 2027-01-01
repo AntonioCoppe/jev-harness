@@ -619,3 +619,59 @@ Interpretations, not published rules:
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `screenshot-calendar-gating` (new this run), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+---
+
+## 2027-01-01 — sync #16
+
+**Time:** Fri Jan 1, 2027 ~16:50 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #15, 2027-01-01 ~00:50 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 6f41166 (sync #15).
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): unchanged from the sync #15 snapshot.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026). Unchanged from the sync #15 snapshot.
+- [TypeSafe blog](https://typesafe.ai/blog): same byte size as the sync #15 snapshot. No new blog path.
+- [awesomejev.com](https://awesomejev.com/): "7813e33 · 2027-01-01 · 1814 entries" (community count, not ours). Sync #15 saw "cd2df39 · 2026-12-31 · 1811 entries".
+- [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev): latest commit still 276cf74, 2026-12-23 15:17 UTC.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): latest sync commit `dd4eee0` (2027-01-01 14:01 UTC), 787 entries. The list churns between syncs.
+- [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) latest `3a3ceec` (2027-01-01 11:58 UTC). Radar `added` count is 0; discovery was github-rate-limited.
+- [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) latest `d54d518` (2027-01-01 12:58 UTC).
+- [jev-llm.com use-case sitemap](https://www.jev-llm.com/sitemap-use-cases.xml): still 103 URLs, latest lastmod 2026-12-31. No new use-case URL since sync #15.
+- GitHub search: repos matching `jev`, `typesafe`, or `system one` created on or after 2026-12-31. Twelve were created after 2026-12-31 23:30 UTC.
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) `/api/days` still has no totals for Dec 20 through Jan 1. Public X search since 2026-12-31 23:30 UTC. Nothing posted to X.
+
+### New since last log
+- awesomejev.com newly linked [W2GenAI-Lab/RestoreJev](https://github.com/W2GenAI-Lab/RestoreJev) (created 2026-12-30): agentic image restoration that scores 23 tools and STOP. A trained local policy, not a DecisionHarness recipe. Also newly linked [SuperInstance/jev-quilt](https://github.com/SuperInstance/jev-quilt) and [shubham10divakar/CyberJev](https://github.com/shubham10divakar/CyberJev), both older repos. [MrDuobao/jev-chat-windows-deepseek-jev](https://github.com/MrDuobao/jev-chat-windows-deepseek-jev) replaced the Aimark-dai URL for the same WeChat reply assistant (JEV pre-judge, DeepSeek candidates, JEV review). Candidate ranking and send gating, close to existing verify gates.
+- GitHub repos created after sync #15: `bjn-blt/jev-forest` (local decision-forest editor; mock demos, not a new decision shape), `amphyxs/dsh-model-router` (model routing, covered by `model-router`), `codelight-ai/code-jev` (local Jev-compatible code model, a backend), `DueGin/jev-upstream-bench` (benchmark), `aurotrone/auro-jev` (local decision runtime), `daniel8824-del/yujev` (Claude plugin), `coxinhacrocante/LEBCA` (browser/computer agent, README is one line), `madousho-ai/madoumaki` (Telegram moderation with LLM yes/no and choice nodes, close to moderation gates), `naosuke884/classifier-poc` (classifier comparison). Empty or unrelated name matches were skipped.
+- awesome-jev-live additions since `22bfded` are mostly older repos newly listed, plus games (`jev-mastermind`, `jev-guess-who`, `gomoku-jev`, `jev-arena`) and November HN stories. `parable-work/jev-datafusion` is a SQL function wrapper, not a recipe.
+- Public X roundup by [@GitTrend0x](https://x.com/GitTrend0x/status/2138991298380009787) (2027-01-01 13:30 UTC) named older demos: `cclank/jevclip` (transcript segment keep/drop, near `passage-keep-drop`), `cocktailpeanut/jevthoven` (sequential music choices), `kylemclaren/jevpdf` (line semantic find, covered by `line-semantic-find`), `ethanplusai/jev-chat-for-twitch` (covered by `chat-filter`), `dorkitude/webctl` (search result score and dedupe, near `collapse-duplicates`). Not new builds since sync #15.
+- Still unshipped from sync #15, and still public demos: [option-order bias audit](https://www.jev-llm.com/use-cases/option-order-bias-audit/), [page clutter removal](https://www.jev-llm.com/use-cases/page-clutter-removal/), [agentic E2E test executor](https://www.jev-llm.com/use-cases/agentic-e2e-testing/), and the [Generative UI coffee ordering](https://docs.typesafe.ai/cookbooks/generative_ui.md) cookbook. Winnow context sieve stays skipped: this harness is not a /compact replacement.
+
+### Gap chosen (1)
+**`task-shift-routing`** (`confidence-front-door`). Sync #15 logged [task-shift routing](https://www.jev-llm.com/use-cases/task-shift-routing/) as distinct from `model-router` and did not ship it. No newer public demo since sync #15 is a clearer DecisionHarness gap. The page publishes the three questions, the sample pair of human messages, and numeric gate bands.
+
+Band reading: the page says the shift probability sits near a threshold, and does not say whether that is the chosen `task_shift` probability or confidence. The recipe uses the chosen `task_shift` probability when present, otherwise confidence. `shift_degree` is asked and does not override the band.
+
+Published bands:
+- >= 0.85: if `task_shift` is `new_task`, or `reroute_mid_thread` is `reroute`, reroute. If `task_shift` is `same_task`, keep the current route.
+- 0.60–0.85: if `task_shift` is `partial_shift`, keep the current model unless the new message's task type maps to a different route. Otherwise keep.
+- < 0.60: keep the current route and log for review.
+
+Interpretations, not published rules:
+- A high-confidence `partial_shift` reroutes only when `reroute_mid_thread` is `reroute`. Otherwise it keeps the route, because the high band names `new_task` or `reroute`.
+- A middle-band `new_task` keeps the route, because the middle band does not authorize a switch on a signal that is not clear.
+- A middle-band `partial_shift` returns `keep_unless_task_type_differs` unless the caller sets `new_task_type_maps_to_different_route`. That mapping is not one of the three questions.
+
+### Shipped
+- Recipe: `recipes/confidence-front-door/task-shift-routing.ts`. Question wording copied from the demo page.
+- Action: `reroute` | `keep_route` | `keep_unless_task_type_differs` | `keep_route_review`.
+- Fixture: `eval/fixtures/task-shift-routing.jsonl` (11 offline cases), including the page's sample input and boundary cases at 0.85, 0.84, and 0.60. Mocked probabilities are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/confidence-front-door/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `task-shift-routing` fixture 11/11; full offline eval 273/273 across 60 files. No live timings.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `task-shift-routing` (new this run), `screenshot-calendar-gating` (sync #15), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.

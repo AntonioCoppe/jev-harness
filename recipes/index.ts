@@ -554,3 +554,16 @@ export {
   type ScreenshotCalendarGatingQuestions,
 } from "./confidence-front-door/screenshot-calendar-gating.js";
 
+export {
+  taskShiftRoutingRecipe,
+  taskShiftRoutingQuestions,
+  decideTaskShiftRouting,
+  chosenTaskShiftStrength,
+  runTaskShiftRouting,
+  TASK_SHIFT_CLEAR,
+  TASK_SHIFT_PLAUSIBLE,
+  type TaskShiftRoutingAction,
+  type TaskShiftRoutingState,
+  type TaskShiftRoutingQuestions,
+} from "./confidence-front-door/task-shift-routing.js";
+

@@ -1143,6 +1143,24 @@ export const catalog = [
     defaultOnLowConfidence: "proceed",
     tags: ["calendar", "screenshot", "gate", "confidence-front-door"],
   },
+  {
+    id: "task-shift-routing",
+    name: "Task Shift Routing",
+    category: "confidence-front-door",
+    description:
+      "Compare the last and new human message in a coding thread and decide whether to keep the current model route or reroute mid-thread. Bands on the chosen task_shift probability: >= 0.85 reroute when task_shift is new_task or reroute_mid_thread is reroute, otherwise keep; 0.60-0.85 keep unless task_shift is partial_shift, which keeps the current model unless the new message's task type maps to a different route; < 0.60 keep the current route and log for review.",
+    module: "recipes/confidence-front-door/task-shift-routing.ts",
+    runner: "runTaskShiftRouting",
+    questions: [
+      { name: "task_shift", kind: "choice" },
+      { name: "shift_degree", kind: "score" },
+      { name: "reroute_mid_thread", kind: "choice" },
+    ],
+    actions: ["reroute", "keep_route", "keep_unless_task_type_differs", "keep_route_review"],
+    defaultMinConfidence: 0,
+    defaultOnLowConfidence: "proceed",
+    tags: ["routing", "task-shift", "mid-thread", "confidence-front-door"],
+  },
 ] as const satisfies readonly RecipeCatalogEntry[];
 
 export function getRecipe(id: string): RecipeCatalogEntry | undefined {
