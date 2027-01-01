@@ -17,3 +17,6 @@ const included = await batchFilterRows(harness, rows, "could work from home", {
   cache: new Map(), // reuse across calls
 });
 ```
+
+**2027-01-01 (ecosystem sync #17):** added `page-clutter-removal` (row-judgment) from the public jev-llm.com page clutter removal demo: one request with page_action (remove / keep / unsure), is_clutter, disruption_level, and safe_reusable_rule. Hide only when page_action is remove at >= 0.90 and is_clutter >= 0.85; also offer a reusable site rule when safe_reusable_rule >= 0.85. 0.60-0.90 highlights a remove candidate and otherwise keeps the block. < 0.60, unsure, or a user-triggered dialog keeps the block.
+

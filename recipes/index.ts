@@ -567,3 +567,18 @@ export {
   type TaskShiftRoutingQuestions,
 } from "./confidence-front-door/task-shift-routing.js";
 
+export {
+  pageClutterRemovalRecipe,
+  pageClutterRemovalQuestions,
+  decidePageClutterRemoval,
+  chosenPageActionStrength,
+  runPageClutterRemoval,
+  CLUTTER_CLEAR,
+  CLUTTER_PLAUSIBLE,
+  CLUTTER_IS_CLUTTER,
+  CLUTTER_REUSABLE_RULE,
+  type PageClutterRemovalAction,
+  type PageClutterRemovalState,
+  type PageClutterRemovalQuestions,
+} from "./row-judgment/page-clutter-removal.js";
+

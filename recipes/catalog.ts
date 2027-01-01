@@ -1161,6 +1161,25 @@ export const catalog = [
     defaultOnLowConfidence: "proceed",
     tags: ["routing", "task-shift", "mid-thread", "confidence-front-door"],
   },
+  {
+    id: "page-clutter-removal",
+    name: "Page Clutter Removal",
+    category: "row-judgment",
+    description:
+      "Decide whether one candidate DOM block is clutter to hide. Hide only when page_action is remove at >= 0.90 and is_clutter >= 0.85; also offer a reusable site rule when safe_reusable_rule >= 0.85. 0.60-0.90 highlights a remove candidate and otherwise keeps the block. < 0.60, unsure, or a user-triggered dialog keeps the block.",
+    module: "recipes/row-judgment/page-clutter-removal.ts",
+    runner: "runPageClutterRemoval",
+    questions: [
+      { name: "page_action", kind: "choice" },
+      { name: "is_clutter", kind: "noul" },
+      { name: "disruption_level", kind: "score" },
+      { name: "safe_reusable_rule", kind: "noul" },
+    ],
+    actions: ["hide", "hide_and_offer_rule", "highlight_candidate", "keep"],
+    defaultMinConfidence: 0,
+    defaultOnLowConfidence: "proceed",
+    tags: ["clutter", "dom", "browser", "keep-drop", "row-judgment"],
+  },
 ] as const satisfies readonly RecipeCatalogEntry[];
 
 export function getRecipe(id: string): RecipeCatalogEntry | undefined {

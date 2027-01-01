@@ -111,6 +111,10 @@ import {
   decideTaskShiftRouting,
   taskShiftRoutingQuestions,
 } from "../recipes/confidence-front-door/task-shift-routing.js";
+import {
+  decidePageClutterRemoval,
+  pageClutterRemovalQuestions,
+} from "../recipes/row-judgment/page-clutter-removal.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -875,6 +879,11 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
         answers as unknown as Parameters<typeof decideTaskShiftRouting>[0],
         asRecord(c.state) as { new_task_type_maps_to_different_route?: boolean },
       );
+    case "page-clutter-removal":
+      return decidePageClutterRemoval(
+        answers as unknown as Parameters<typeof decidePageClutterRemoval>[0],
+        asRecord(c.state) as { user_triggered?: boolean },
+      );
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -1041,6 +1050,8 @@ function questionsFor(c: FixtureCase) {
       return screenshotCalendarGatingQuestions();
     case "task-shift-routing":
       return taskShiftRoutingQuestions();
+    case "page-clutter-removal":
+      return pageClutterRemovalQuestions();
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);

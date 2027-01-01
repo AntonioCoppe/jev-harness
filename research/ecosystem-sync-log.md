@@ -675,3 +675,62 @@ Interpretations, not published rules:
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `task-shift-routing` (new this run), `screenshot-calendar-gating` (sync #15), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+## 2027-01-01 — sync #17
+
+**Time:** Fri Jan 1, 2027 ~20:45 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #16, 2027-01-01 ~16:50 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` c0c575c (sync #16).
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): unchanged from the sync #16 snapshot.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026). Unchanged from the sync #16 snapshot.
+- [TypeSafe blog](https://typesafe.ai/blog): same bytes as the sync #16 snapshot. No new blog path.
+- [awesomejev.com](https://awesomejev.com/): still "7813e33 · 2027-01-01 · 1814 entries" (community count, not ours). Same stamp as sync #16.
+- [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev): latest commit still 276cf74, 2026-12-23 15:17 UTC.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): latest sync commit `7d7d422` (2027-01-01 18:12 UTC), 792 entries. Sync #16 saw `dd4eee0` (787 entries).
+- [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) latest still `3a3ceec` (2027-01-01 11:58 UTC).
+- [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) latest still `d54d518` (2027-01-01 12:58 UTC).
+- [jev-llm.com use-case sitemap](https://www.jev-llm.com/sitemap-use-cases.xml): 104 URLs (was 103). New URL [station-desk-triage](https://www.jev-llm.com/use-cases/station-desk-triage/), lastmod 2027-01-01.
+- GitHub search: repos matching `jev`, `typesafe`, `system one`, or `systemone` created on 2027-01-01.
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) `/api/days` still has no totals for Dec 30, Dec 31, or Jan 1. Public X search for jev/typesafe since 2027-01-01 15:30 UTC. Nothing posted to X.
+
+### New since last log
+- [station desk triage](https://www.jev-llm.com/use-cases/station-desk-triage/) (sitemap lastmod 2027-01-01). Public demo from the Real Python Jev tutorial (`jev_desk.py`). One request: Choice `desk` (ticket_counter / lost_and_found / immediate_help), Score `urgency` on a 0-3 scale, Noul `needs_assistance`. Published bands: >= 0.85 auto-route to `desk.choice`, page the desk if `urgency.score` >= 2.5, dispatch a helper if `needs_assistance` >= 0.80; 0.50-0.85 suggest the desk or ask one clarifying question; < 0.50 do not auto-route, use a general info fallback or live attendant, and escalate to `immediate_help` on safety keywords or API error. Same front-door shape as `inbox-triage` and `ticket-fanout` (destination Choice + urgency Score + one Noul). Not shipped this run.
+- [thwolter/mailtriage](https://github.com/thwolter/mailtriage) (created 2027-01-01 17:24 UTC): local Gmail lifecycle CLI. Published question catalogue has many independent Nouls plus `primary_topic` Choice and `urgency` Score. `src/policy.rs` maps those judgments, plus mailbox protections and retention days, to KEEP / ARCHIVE / EXTRACT / DISCARD / REVIEW. Distinct from `inbox-triage`, which buckets a message. Not shipped this run: the policy depends on retention windows, provider labels, and approval state, and a faithful recipe would need that caller state spelled out rather than a short published band.
+- [hoshinoQAQ/jev-ego](https://github.com/hoshinoQAQ/jev-ego) (created 2027-01-01 15:51 UTC): browser agent that picks CLICK / TYPE_TEXT / SELECT on a numbered element table, matching browser-use/jev-ultrafast. Covered by `browser-next-action`.
+- [anujjadhavdev/prewise-lead-automation](https://github.com/anujjadhavdev/prewise-lead-automation) (created 2027-01-01 16:35 UTC): lead qualification and routing. README uses a 0.60 confidence escalation and a 0.80 semantic-dedup check. Lead routing is close to inbox/ticket front doors. Community thresholds are not ours.
+- [Pi-in-Go/pig-jev](https://github.com/Pi-in-Go/pig-jev) (created 2027-01-01 18:23 UTC): Go port of y0usaf/pi-jev, a typed judge for tool calls and bash output. Covered by existing tool gates.
+- [bharatv258/TraceScout](https://github.com/bharatv258/TraceScout) (created 2027-01-01 18:34 UTC): PCAP analyzer whose README describes a local deterministic Jev verifier gate. Not a new published question pack.
+- [gavdaly/rs40-scanner](https://github.com/gavdaly/rs40-scanner) (created 2027-01-01 18:26 UTC): scanner daemon with optional SystemOne vision classification. Packaging, not a DecisionHarness recipe.
+- awesome-jev-live additions since `dd4eee0` also include older repos newly listed (`aha-jev-tests`, `patrol-jev`, `Jev-Desktop`, `jev-skill`, `mcp_jev`, `agi-jev-containment`, prediction-market comparison). Those are not new builds since sync #16.
+- Public X since sync #16 did not surface a new public demo with a published question schema. Mentions were commentary, name collisions, or older benchmarks.
+- Still unshipped public demos: [station desk triage](https://www.jev-llm.com/use-cases/station-desk-triage/), [option-order bias audit](https://www.jev-llm.com/use-cases/option-order-bias-audit/), [agentic E2E test executor](https://www.jev-llm.com/use-cases/agentic-e2e-testing/), the [Generative UI coffee ordering](https://docs.typesafe.ai/cookbooks/generative_ui.md) cookbook, and mailtriage. Winnow context sieve stays skipped: this harness is not a /compact replacement.
+
+### Gap chosen (1)
+**`page-clutter-removal`** (`row-judgment`). Sync #15 and #16 logged [page clutter removal](https://www.jev-llm.com/use-cases/page-clutter-removal/) as a public demo and did not ship it. The new station-desk page is a destination/urgency front door already close to `inbox-triage`. Page clutter is a DOM-block hide decision with a reusable-rule Noul, which `passage-keep-drop` (RAG passages) and `chat-filter` (chat messages) do not cover.
+
+Published bands:
+- >= 0.90: if `page_action` is `remove` and `is_clutter` >= 0.85, hide the element with an undoable display toggle. If `safe_reusable_rule` >= 0.85 as well, offer to save the selector as a reusable site template rule.
+- 0.60-0.90: keep the element visible by default, or highlight it as a manual candidate. Do not auto-hide or auto-save a template rule.
+- < 0.60: keep the element untouched. Also leave the page unchanged on timeout, API error, or when `page_action` is `unsure`.
+
+Interpretations, not published rules:
+- The page does not say whether the band uses the chosen `page_action` probability or confidence. The recipe uses the chosen `page_action` probability when present, otherwise confidence.
+- The middle band says keep by default, or highlight. The recipe returns `highlight_candidate` only when the chosen action is `remove`, otherwise `keep`.
+- A high-confidence `remove` whose `is_clutter` is below 0.85 returns `keep`, because the high band requires both.
+- A caller `user_triggered: true` returns `keep`, matching the published failure-mode check about user-triggered dialogs.
+- `disruption_level` is asked and does not override the band.
+
+### Shipped
+- Recipe: `recipes/row-judgment/page-clutter-removal.ts`. Question wording copied from the demo page.
+- Action: `hide` | `hide_and_offer_rule` | `highlight_candidate` | `keep`.
+- Fixture: `eval/fixtures/page-clutter-removal.jsonl` (12 offline cases), including the page's sample input and boundary cases at 0.90, 0.89, 0.60, and 0.59. Mocked probabilities are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/row-judgment/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `page-clutter-removal` fixture 12/12; full offline eval 285/285 across 61 files. No live timings.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `page-clutter-removal` (new this run), `task-shift-routing` (sync #16), `screenshot-calendar-gating` (sync #15), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
