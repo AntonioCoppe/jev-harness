@@ -734,3 +734,60 @@ Interpretations, not published rules:
 
 ### Proof note
 - Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `page-clutter-removal` (new this run), `task-shift-routing` (sync #16), `screenshot-calendar-gating` (sync #15), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.
+
+---
+
+## 2027-01-02 — sync #18
+
+**Time:** Sat Jan 2, 2027 ~00:50 Europe/Rome.
+
+### Inputs read
+- `research/ecosystem-sync-log.md` (last logged entry: sync #17, 2027-01-01 ~20:45 Europe/Rome)
+- `research/taxonomy.md`, `recipes/catalog.ts`, `recipes/PENDING.md`
+- Working tree: `/workspace/jev-harness-sync` on `origin/main` 7753c05 (sync #17).
+
+### Sources scanned
+- [TypeSafe docs index](https://docs.typesafe.ai/llms.txt): unchanged from the sync #17 snapshot.
+- [Model changelog](https://docs.typesafe.ai/changelog.md): latest entry still **Jev 1.16** (December 16, 2026). Unchanged from the sync #17 snapshot.
+- [TypeSafe blog](https://typesafe.ai/blog): same bytes as the sync #17 snapshot. No new blog path.
+- [awesomejev.com](https://awesomejev.com/): still "7813e33 · 2027-01-01 · 1814 entries" (community count, not ours). Same stamp as sync #17.
+- [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev): latest commit still 276cf74, 2026-12-23 15:17 UTC.
+- [awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live): latest sync commit `4ad1df2` (2027-01-01 22:24 UTC), 791 entries. Sync #17 saw `7d7d422` (792 entries).
+- [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) latest `308004d` (2027-01-01 21:59 UTC). Radar `added` count is 0; discovery was github-rate-limited.
+- [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) latest `b9e0f94` (2027-01-01 22:21 UTC).
+- [jev-llm.com use-case sitemap](https://www.jev-llm.com/sitemap-use-cases.xml): still 104 URLs, latest lastmod 2027-01-01. No new use-case URL since sync #17. Blog sitemap unchanged.
+- GitHub search: repos matching `jev`, `typesafe`, `system one`, or `systemone` created on or after 2027-01-01. None created on 2027-01-02. Two created after 2027-01-01 19:30 UTC.
+- Public X: `api.fxtwitter.com/typesafeai` returned 404. [jev-x.com](https://jev-x.com/) `/api/days` still has no totals for Dec 30, Dec 31, or Jan 1. Public X search since 2027-01-01 19:30 UTC. Nothing posted to X.
+
+### New since last log
+- [iliaskhattabi/proofguard_engine](https://github.com/iliaskhattabi/proofguard_engine) (created 2027-01-01 21:27 UTC): vulnerability scanner roadmap. `backend/scanner.py` flags functions by sensitive keywords and arithmetic AST nodes. The README calls that Jev triage, but the code does not publish a Jev question pack. Not a DecisionHarness recipe.
+- [bisen/tern-x-bookmarks](https://github.com/bisen/tern-x-bookmarks) (created 2027-01-01 22:07 UTC): Tern plugin that categorizes X bookmarks. One Choice per bookmark over configured categories (defaults Read, Watch, Build, Study, Unsorted), with a rules fallback. Category classification, close to existing taxonomy/inbox routing. Not shipped.
+- awesome-jev-live additions since `7d7d422` are mostly older HN stories newly listed, plus [ColaPrinceCHEN/EMERGE-Jev](https://github.com/ColaPrinceCHEN/EMERGE-Jev) (created 2026-12-08, robot manipulation harness) and [Vicente-MD/jev-resilience](https://github.com/Vicente-MD/jev-resilience) (created 2026-09-17, Spring Boot semantic failure detection). Those are not new builds since sync #17.
+- Amal-David catalog additions are newly indexed older repos (games, benchmarks, routers, note taggers), not new public demos with a published question schema since sync #17.
+- Public X since sync #17 did not surface a new public demo with a published question schema. One post mentioned "Typesafe AI". `from:typesafeai` returned no posts in the window.
+- Still unshipped public demos: [station desk triage](https://www.jev-llm.com/use-cases/station-desk-triage/), [agentic E2E test executor](https://www.jev-llm.com/use-cases/agentic-e2e-testing/), the [Generative UI coffee ordering](https://docs.typesafe.ai/cookbooks/generative_ui.md) cookbook, and mailtriage. Winnow context sieve stays skipped: this harness is not a /compact replacement.
+
+### Gap chosen (1)
+**`option-order-bias-audit`** (`verify-gate`). Sync #15 logged [option-order bias audit](https://www.jev-llm.com/use-cases/option-order-bias-audit/) as a public demo and did not ship it. It is a pre-deploy audit of primacy bias across paired forward and reversed option orders: `ship_as_is` / `average_both_orders` / `block_model`. Not `ship-gate`, which judges one candidate output. The newer station-desk page is still a destination/urgency front door close to `inbox-triage`.
+
+Published bands:
+- >= 0.85: high confidence and no primacy bias detected: apply the rollout verdict. `ship_as_is` allows rollout only if every segment is within the caller's hard delta limit. `average_both_orders` requires both calls and a retest. `block_model` holds the release.
+- 0.60-0.85, or primacy bias detected: do not ship as is. If `rollout_verdict` is `block_model`, hold the release. If it is `average_both_orders`, require both orders and retest. If confidence is below 0.85 or the answers conflict, run more paired tests and have a reviewer check the result.
+- < 0.60: hold the release. Treat low confidence, missing paired runs, or a Jev error as an incomplete audit, never as a pass.
+
+Interpretations, not published rules:
+- The page does not say whether the band uses the chosen `rollout_verdict` probability or confidence. The recipe uses the chosen `rollout_verdict` probability when present, otherwise confidence.
+- The page does not publish a Noul cutoff for "primacy bias detected". The recipe treats `primacy_bias_detected` >= 0.5 as detected. A missing primacy answer is not treated as no primacy bias.
+- `ship_as_is` is returned only when the caller sets `within_hard_delta_limit: true`. If that check is omitted or false, the recipe holds the release.
+- A high-confidence `ship_as_is` with primacy bias detected is treated as conflicting answers and returns `review_paired_tests`.
+- `order_stability_score` is asked and does not override the band.
+
+### Shipped
+- Recipe: `recipes/verify-gate/option-order-bias-audit.ts`. Question wording copied from the demo page.
+- Action: `ship_as_is` | `average_both_orders` | `hold_release` | `review_paired_tests`.
+- Fixture: `eval/fixtures/option-order-bias-audit.jsonl` (14 offline cases), including the page's sample input and boundary cases at 0.85, 0.84, 0.60, and 0.59. Mocked probabilities are fixture values, not published model outputs.
+- Wired: `recipes/catalog.ts`, `recipes/index.ts`, `eval/cli.ts`; listed in `recipes/verify-gate/README.md` and `recipes/PENDING.md`.
+- `npm run build` clean; `option-order-bias-audit` fixture 14/14; full offline eval 299/299 across 62 files. No live timings.
+
+### Proof note
+- Next live proof candidates (no live measured wall in `demos/proof/multi/` yet): `option-order-bias-audit` (new this run), `page-clutter-removal` (sync #17), `task-shift-routing` (sync #16), `screenshot-calendar-gating` (sync #15), `z-machine-parser` (sync #14), `leaked-thinking-gate` (sync #13), `prompt-coach` (sync #11), `generative-ui` (sync #9), `chat-filter` (sync #8), `notes-coverage-tick` (sync #7), `collapse-duplicates` (sync #6), `skill-roster-pick` (sync #3). Also without live multi walls: the sync #4/#5 recipes. `demos/proof/multi/` still only has runners for alert-gate, keystroke-launcher, model-cost-router, row-semantic-match, and shell-command-gate. No timings recorded; a live measured video needs `TYPESAFE_API_KEY`.

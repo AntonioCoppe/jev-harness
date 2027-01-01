@@ -9,7 +9,7 @@ Folders under `recipes/` use stable category IDs from `research/taxonomy.md`.
 | `candidate-action-selection/` | candidate-action-select, browser-next-action, tool-picker, tool-arg-dispatch, skill-roster-pick, stop-or-continue, esports-reflex |
 | `row-judgment/` | row-semantic-match, passage-keep-drop, chat-filter, page-clutter-removal (+ batch helpers) |
 | `confidence-front-door/` | model-router, alert-gate, inbox-triage, incident-severity, oncall-page, cyber-alert-triage, expense-approval, claims-triage, taxonomy-rollup |
-| `verify-gate/` | llm-verifier, injection-check, tool-call-allowlist, ship-gate, shell-command-gate, agent-stuck-drift, pr-risk-gate, done-claim-check, citation-support, invoice-match-gate, agent-trace-review, convention-lint, policy-doc-check, edge-content-mod |
+| `verify-gate/` | llm-verifier, injection-check, tool-call-allowlist, ship-gate, shell-command-gate, agent-stuck-drift, pr-risk-gate, done-claim-check, citation-support, invoice-match-gate, agent-trace-review, convention-lint, policy-doc-check, edge-content-mod, option-order-bias-audit |
 | `composite-rubric/` | rubric-scorer, swarm-consensus, entity-pair-merge, collapse-duplicates |
 | `live-multi-judgment/` | typewriter-panel, ticket-fanout, notes-coverage-tick |
 | `semantic-find/` | line-semantic-find, span-pick |
@@ -53,3 +53,5 @@ Crazy-fast map: `research/crazy-fast-decisions.md`. Catalog `category` values ma
 
 **2027-01-01 (ecosystem sync #17):** added `page-clutter-removal` (row-judgment) from the public jev-llm.com page clutter removal demo: one request with page_action (remove / keep / unsure), is_clutter, disruption_level, and safe_reusable_rule. Hide only when page_action is remove at >= 0.90 and is_clutter >= 0.85; also offer a reusable site rule when safe_reusable_rule >= 0.85. 0.60-0.90 highlights a remove candidate and otherwise keeps the block. < 0.60, unsure, or a user-triggered dialog keeps the block.
 
+
+**2027-01-02 (ecosystem sync #18):** added option-order-bias-audit (verify-gate) from the public jev-llm.com option-order bias audit demo: one request with rollout_verdict (ship_as_is / average_both_orders / block_model), primacy_bias_detected, and order_stability_score. At >= 0.85 with no primacy bias, apply the rollout verdict. ship_as_is only if every segment is within the caller's hard delta limit. 0.60-0.85 or primacy bias detected does not ship as is. < 0.60, missing paired runs, or a Jev error holds the release.

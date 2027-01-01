@@ -1180,6 +1180,24 @@ export const catalog = [
     defaultOnLowConfidence: "proceed",
     tags: ["clutter", "dom", "browser", "keep-drop", "row-judgment"],
   },
+  {
+    id: "option-order-bias-audit",
+    name: "Option Order Bias Audit",
+    category: "verify-gate",
+    description:
+      "Pre-deploy audit of option-order primacy bias from paired forward and reversed runs. At >= 0.85 with no primacy bias, apply the rollout verdict: ship_as_is only if every segment is within the caller's hard delta limit, average_both_orders requires both orders and a retest, block_model holds the release. 0.60-0.85 or primacy bias detected does not ship as is. < 0.60, missing paired runs, or a Jev error holds the release.",
+    module: "recipes/verify-gate/option-order-bias-audit.ts",
+    runner: "runOptionOrderBiasAudit",
+    questions: [
+      { name: "rollout_verdict", kind: "choice" },
+      { name: "primacy_bias_detected", kind: "noul" },
+      { name: "order_stability_score", kind: "score" },
+    ],
+    actions: ["ship_as_is", "average_both_orders", "hold_release", "review_paired_tests"],
+    defaultMinConfidence: 0,
+    defaultOnLowConfidence: "proceed",
+    tags: ["eval", "primacy", "option-order", "verify-gate"],
+  },
 ] as const satisfies readonly RecipeCatalogEntry[];
 
 export function getRecipe(id: string): RecipeCatalogEntry | undefined {

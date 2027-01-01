@@ -582,3 +582,17 @@ export {
   type PageClutterRemovalQuestions,
 } from "./row-judgment/page-clutter-removal.js";
 
+export {
+  optionOrderBiasAuditRecipe,
+  optionOrderBiasAuditQuestions,
+  decideOptionOrderBiasAudit,
+  chosenRolloutStrength,
+  runOptionOrderBiasAudit,
+  OPTION_ORDER_CLEAR,
+  OPTION_ORDER_PLAUSIBLE,
+  OPTION_ORDER_PRIMACY,
+  type OptionOrderBiasAuditAction,
+  type OptionOrderBiasAuditState,
+  type OptionOrderBiasAuditQuestions,
+} from "./verify-gate/option-order-bias-audit.js";
+

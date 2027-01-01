@@ -115,6 +115,10 @@ import {
   decidePageClutterRemoval,
   pageClutterRemovalQuestions,
 } from "../recipes/row-judgment/page-clutter-removal.js";
+import {
+  decideOptionOrderBiasAudit,
+  optionOrderBiasAuditQuestions,
+} from "../recipes/verify-gate/option-order-bias-audit.js";
 import { skillRosterPickQuestions } from "../recipes/candidate-action-selection/skill-roster-pick.js";
 import { edgeContentModQuestions } from "../recipes/verify-gate/edge-content-mod.js";
 import { cyberAlertTriageQuestions } from "../recipes/confidence-front-door/cyber-alert-triage.js";
@@ -884,6 +888,15 @@ function decideFor(c: FixtureCase, answers: Record<string, AnyAnswer>): string {
         answers as unknown as Parameters<typeof decidePageClutterRemoval>[0],
         asRecord(c.state) as { user_triggered?: boolean },
       );
+    case "option-order-bias-audit":
+      return decideOptionOrderBiasAudit(
+        answers as unknown as Parameters<typeof decideOptionOrderBiasAudit>[0],
+        asRecord(c.state) as {
+          within_hard_delta_limit?: boolean;
+          paired_runs_present?: boolean;
+          api_error?: boolean;
+        },
+      );
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
@@ -1052,6 +1065,8 @@ function questionsFor(c: FixtureCase) {
       return taskShiftRoutingQuestions();
     case "page-clutter-removal":
       return pageClutterRemovalQuestions();
+    case "option-order-bias-audit":
+      return optionOrderBiasAuditQuestions();
     default: {
       const _exhaustive: never = c.recipe;
       throw new Error(`Unknown recipe: ${_exhaustive}`);
